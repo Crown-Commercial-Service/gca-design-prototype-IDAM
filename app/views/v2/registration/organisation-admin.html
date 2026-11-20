@@ -1,0 +1,34 @@
+{% extends "v2/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% set pageName = "Organisation administrator" %}
+
+{% block pageTopSection %}
+<a class="govuk-back-link" href="/v2/registration/organisation-address-select">Back</a>
+{% endblock %}
+
+{% block pageContent %}
+<form method="post" action="/{{ version }}/registration/{{ pageId }}" novalidate>
+  <div class="govuk-form-group">
+    <h1 class="govuk-heading-l">Organisation administrator</h1>
+    <p class="govuk-body">The organisation administrator manages their organisation’s access to this service and who can act on its behalf.</p>
+    <div class="govuk-inset-text">
+      <p class="govuk-body">
+        <strong>{{ organisationDisplay.name }}</strong><br>
+        {% for addressLine in organisationDisplay.addressLines %}
+          {{ addressLine }}{% if not loop.last %}<br>{% endif %}
+        {% endfor %}
+      </p>
+    </div>
+    {{ govukRadios({
+      idPrefix: "isOrganisationAdmin",
+      name: "isOrganisationAdmin",
+      fieldset: { legend: { text: "Do you wish to be the administrator for your organisation?", classes: "govuk-fieldset__legend--m" } },
+      items: [{ id: "isOrganisationAdmin-yes", value: "yes", text: "Yes" }, { id: "isOrganisationAdmin-no", value: "no", text: "No" }],
+      value: data.isOrganisationAdmin,
+      errorMessage: errors.isOrganisationAdmin
+    }) }}
+  </div>
+  {{ govukButton({ text: "Continue" }) }}
+</form>
+{% endblock %}

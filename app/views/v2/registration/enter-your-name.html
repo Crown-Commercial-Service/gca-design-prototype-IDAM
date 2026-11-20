@@ -1,0 +1,21 @@
+{% extends "v2/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% set pageName = "Finish setting up your GCA account" %}
+
+{% block pageTopSection %}
+{% if editingName %}
+<a class="govuk-back-link" href="/{{ version }}/registration/check-answers">Back</a>
+{% endif %}
+{% endblock %}
+
+{% block pageContent %}
+<h1 class="govuk-heading-xl">{{ pageName }}</h1>
+<p class="govuk-body">GOV.UK One Login handles your password and 2-factor authentication. Tell us a few more details so we can link you to your organisation and give you access to GCA services.</p>
+<h2 class="govuk-heading-m">What is your full name?</h2>
+<p class="govuk-body">Enter your name to finish setting up your account.</p>
+<form method="post" action="/{{ version }}/registration/{{ pageId }}{% if editingName %}?from=check-answers{% endif %}" novalidate>
+  {{ govukInput({ id: "fullName", name: "fullName", label: { text: "Full name" }, value: userFullName, autocomplete: "name", errorMessage: errors.fullName }) }}
+  {{ govukButton({ text: "Continue" }) }}
+</form>
+{% endblock %}

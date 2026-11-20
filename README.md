@@ -1,6 +1,26 @@
 # gca-design-prototype-IDAM
 gca-design-prototype-IDAM
 
+## Prototype versions
+
+V1 remains available under `/v1`. V2 is a copy of its current journeys under
+`/v2`, with separate routes in `app/routes/v2.js`, all copied pages in
+`app/views/v2`, copied layouts in `app/views/v2/layouts` and a service catalogue
+in `app/data/v2/services.js`. The prototype home links to both versions.
+Internal links, forms and service returns stay within the selected version.
+Version dispatch keeps each version's editing middleware out of the other.
+
+V2's introduction and full-name entry use the revised content review: a two-step
+account setup explanation and a distinction between One Login authentication
+and the GCA account profile. The organisation-association screen remains
+unchanged pending its content review. V1 retains its original copy.
+
+Static styling, API integrations and include macros remain shared. V2 copies
+the GCA and Fleet Portal scripts that contain version-specific cookie paths.
+Both versions retain the existing shared browser-session behaviour; use Setup
+to clear answers when switching versions for testing. Changes to V2 routes,
+pages, layouts and its catalogue do not modify their V1 counterparts.
+
 ## Deployment stylesheets
 
 The `dev`, `serve` and `start` npm scripts set `SASS_PATH=node_modules` so Sass

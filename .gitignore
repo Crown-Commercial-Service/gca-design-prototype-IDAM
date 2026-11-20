@@ -45,3 +45,6 @@ pids/
 .yarn/cache/
 .yarn/unplugged/
 .pnpm-store/
+
+# Local AI agent handover
+/PROJECT-HANDOVER.md
