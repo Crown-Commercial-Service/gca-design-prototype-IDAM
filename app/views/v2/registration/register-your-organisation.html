@@ -3,7 +3,7 @@
 {% set pageName = "Register a new organisation" if data.registerAdditionalOrganisation else "You are not currently associated with an organisation" %}
 
 {% block pageTopSection %}
-<a class="govuk-back-link" href="{{ '/v2/registration/select-your-organisation' if data.registerAdditionalOrganisation else '/v2/registration/user-account-created' }}">Back</a>
+<a class="govuk-back-link" href="{{ '/v2/registration/select-your-organisation' if data.registerAdditionalOrganisation else '/v2/registration/enter-your-name' }}">Back</a>
 {% endblock %}
 
 {% block pageContent %}

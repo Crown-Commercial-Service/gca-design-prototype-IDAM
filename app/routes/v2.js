@@ -254,11 +254,12 @@ module.exports = router => {
 			data.previousPage = 'home'
 			return res.redirect('/v2/registration/auth0/create-email')
 		}
-		if (provider === 'one-login') return res.redirect('/v2/registration/sign-in-options')
+		if (provider === 'one-login') {
+			return res.render('v2/registration/index', { version: 'v2' })
+		}
 		res.redirect(`/v2/registration/${provider}/sign-up-start`)
 	})
 
-	router.get('/v2/registration/sign-in-options', (req, res) => renderPage(req, res, 'v2/registration/sign-in-options', 'sign-in-options'))
 	router.get('/v2/services', (req, res) => renderPage(req, res, 'v2/services', 'services'))
 
 	router.get('/v2/registration', (req, res) => {
@@ -745,16 +746,9 @@ module.exports = router => {
 		if (req.query.from === 'check-answers') {
 			return res.redirect('/v2/registration/check-answers')
 		}
-		redirectAfterPost(req, res, 'enter-your-name', 'user-account-created')
-	})
-
-	router.get('/v2/registration/user-account-created', (req, res) => {
-		if (hasExistingOrganisations(getData(req))) return res.redirect('/v2/registration/select-your-organisation')
-		renderPage(req, res, 'v2/registration/user-account-created', 'user-account-created')
-	})
-	router.post('/v2/registration/user-account-created', (req, res) => {
-		if (hasExistingOrganisations(getData(req))) return res.redirect('/v2/registration/select-your-organisation')
-		redirectAfterPost(req, res, 'user-account-created', 'register-your-organisation')
+		redirectAfterPost(req, res, 'enter-your-name',
+			data.organisationId || data.registerAdditionalOrganisation || data.passwordResetComplete
+				? 'select-your-organisation' : 'register-your-organisation')
 	})
 
 	router.get('/v2/registration/organisation-select', (req, res) => renderPage(req, res, 'v2/registration/organisation-select', 'organisation-select'))

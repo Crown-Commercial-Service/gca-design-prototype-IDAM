@@ -4,23 +4,45 @@
 
 {% block content %}
 
+
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-xl">Sign in or create an account</h1>
-    <div class="govuk-inset-text">
-      {% if data.loginMethod == "auth0" %}
-        You'll need a GCA account to sign in to this service. You can create one if you do not already have one.
-      {% else %}
-        You'll need a GOV.UK One Login to sign in to this service. You can create one if you do not already have one.
-      {% endif %}
-    </div>
-    <p class="govuk-body">When you have an account you can:</p>
-    <ul class="govuk-list govuk-list--bullet">
-      <li>register a buyer or supplier organisation</li>
-      <li>save search criteria</li>
-      <li>sign up for notifications via email</li>
-    </ul>
-    <a class="govuk-button" href="/{{ version }}/registration/sign-up-start">Sign in or create an account</a>
+    {% if data.loginMethod == "auth0" %}
+      <h1 class="govuk-heading-xl">Sign in or create an account</h1>
+      <div class="govuk-inset-text">You'll need a GCA account to sign in to this service. You can create one if you do not already have one.</div>
+      <p class="govuk-body">When you have an account you can:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>register a buyer or supplier organisation</li>
+        <li>save search criteria</li>
+        <li>sign up for notifications via email</li>
+      </ul>
+      <a class="govuk-button" href="/{{ version }}/registration/sign-up-start">Sign in or create an account</a>
+    {% else %}
+      <h1 class="govuk-heading-xl">Sign in to Government Commercial Agency services</h1>
+      <p class="govuk-body">
+        From now on, everyone must use GOV.UK One Login to access Government Commercial Agency (GCA) services.
+        <a class="govuk-link" href="/{{ version }}/services">See which GCA services you can access</a>.
+      </p>
+      <p class="govuk-body">If you do not have a work GOV.UK One Login account, you’ll be able to create one on the next page.</p>
+      <details class="govuk-details">
+        <summary class="govuk-details__summary">
+          <span class="govuk-details__summary-text">Why we use GOV.UK One Login</span>
+        </summary>
+        <div class="govuk-details__text">
+          GOV.UK One Login lets you sign in to many GCA services securely using one email address and password. It does not share your name or organisation details with us, which is why we ask for them the first time you sign in.
+        </div>
+      </details>
+      <h2 class="govuk-heading-m">Before you start</h2>
+      <p class="govuk-body">You will need:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>your own work email address - do not use a personal email address or a shared team inbox</li>
+        <li>a mobile phone or authenticator app - a way to receive security codes when you sign in</li>
+      </ul>
+      <a class="govuk-button" href="/v2/registration/one-login/sign-up-start">Go to GOV.UK One Login</a>
+      <h2 class="govuk-heading-m">If you already use a GCA service</h2>
+      <p class="govuk-body">The way you sign in to individual GCA services has changed. Even if you have used a service before, you must now sign in with GOV.UK One Login. We will use the details you provide the first time you sign in to connect you to your organisation and your existing service accounts.</p>
+    {% endif %}
 
   </div>
 </div>

@@ -15,6 +15,11 @@ account setup explanation and a distinction between One Login authentication
 and the GCA account profile. The organisation-association screen remains
 unchanged pending its content review. V1 retains its original copy.
 
+V2 skips the user-account-created confirmation. Successful full-name entry
+continues directly to organisation registration or selection according to the
+existing account state; changing a name from check your answers still returns
+to that summary. V1 retains its confirmation page.
+
 Static styling, API integrations and include macros remain shared. V2 copies
 the GCA and Fleet Portal scripts that contain version-specific cookie paths.
 Both versions retain the existing shared browser-session behaviour; use Setup
