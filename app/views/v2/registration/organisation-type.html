@@ -4,7 +4,13 @@
 {% set pageName = "Select your buyer organisation type" %}
 
 {% block pageTopSection %}
-<a class="govuk-back-link" href="{{ '/v2/edit-organisation-details' if editingOrganisation else '/v2/registration/organisation-description' }}">Back</a>
+{% if editingOrganisation %}
+<a class="govuk-back-link" href="/v2/edit-organisation-details">Back</a>
+{% elif data.organisationActivities == 'both' %}
+<a class="govuk-back-link" href="/v2/registration/organisation-description">Back</a>
+{% else %}
+<a class="govuk-back-link" href="/v2/registration/organisation-activities">Back</a>
+{% endif %}
 {% endblock %}
 
 {% block pageContent %}

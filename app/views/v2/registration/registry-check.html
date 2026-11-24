@@ -4,11 +4,7 @@
 {% set pageName = "Is your organisation on any of these registries?" %}
 
 {% block pageTopSection %}
-{% if data.organisationActivities == "buyer" %}
-<a class="govuk-back-link" href="/v2/registration/organisation-activities">Back</a>
-{% else %}
 <a class="govuk-back-link" href="/v2/registration/companies-house-check">Back</a>
-{% endif %}
 {% endblock %}
 
 {% block pageContent %}

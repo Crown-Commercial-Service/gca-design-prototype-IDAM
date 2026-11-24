@@ -3,7 +3,7 @@
 {% set pageName = "Check your answers" %}
 
 {% block pageTopSection %}
-<a class="govuk-back-link" href="/v2/registration/devolved-regulations">Back</a>
+<a class="govuk-back-link" href="/v2/registration/{{ 'organisation-description' if summaryData.organisationActivities == 'supplier' else 'devolved-regulations' }}">Back</a>
 {% endblock %}
 
 {% block pageContent %}
@@ -38,18 +38,7 @@
     <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/{{ version }}/registration/organisation-select">Change<span class="govuk-visually-hidden"> organisation choice</span></a></dd>
   </div>
   {% endif %}
-  {% if summaryData.organisationActivities %}
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Organisation role</dt>
-    <dd class="govuk-summary-list__value">
-      {% if summaryData.organisationActivities == "buyer" %}Buyer
-      {% elif summaryData.organisationActivities == "supplier" %}Supplier
-      {% else %}Buyer and supplier{% endif %}
-    </dd>
-    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/{{ version }}/registration/organisation-activities">Change<span class="govuk-visually-hidden"> registration type</span></a></dd>
-  </div>
-  {% endif %}
-  {% if summaryData.organisationActivities in ["supplier", "both"] and summaryData.hasCompaniesHouseNumber %}
+  {% if summaryData.hasCompaniesHouseNumber %}
   <div class="govuk-summary-list__row">
     <dt class="govuk-summary-list__key">Does your organisation have a Companies House number?</dt>
     <dd class="govuk-summary-list__value">{{ "Yes" if summaryData.hasCompaniesHouseNumber == "yes" else "No" }}</dd>
@@ -121,6 +110,17 @@
     <dt class="govuk-summary-list__key">Do you want to be the organisation administrator?</dt>
     <dd class="govuk-summary-list__value">{{ "Yes" if summaryData.isOrganisationAdmin == "yes" else "No" }}</dd>
     <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/{{ version }}/registration/organisation-admin">Change<span class="govuk-visually-hidden"> organisation administrator answer</span></a></dd>
+  </div>
+  {% endif %}
+  {% if summaryData.organisationActivities %}
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Organisation role</dt>
+    <dd class="govuk-summary-list__value">
+      {% if summaryData.organisationActivities == "buyer" %}Buyer
+      {% elif summaryData.organisationActivities == "supplier" %}Supplier
+      {% else %}Buyer and supplier{% endif %}
+    </dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="/{{ version }}/registration/organisation-activities">Change<span class="govuk-visually-hidden"> registration type</span></a></dd>
   </div>
   {% endif %}
   {% if summaryData.organisationDescription and summaryData.organisationActivities in ["supplier", "both"] %}

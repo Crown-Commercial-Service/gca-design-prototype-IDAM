@@ -121,6 +121,7 @@ const renderPage = (req, res, view, pageId, additionalData = {}) => {
 		pageId,
 		editingOrganisation: isOrganisationEdit(req),
 		editingName: pageId === 'enter-your-name' && req.query.from === 'check-answers',
+		addressFrom: req.query.from,
 		data,
 		summaryData: data,
 		userFullName: getFullName(data),
@@ -130,8 +131,8 @@ const renderPage = (req, res, view, pageId, additionalData = {}) => {
 		errors: {},
 		errorList: [],
 		backUrl: data.matchingOrganisationSource === 'companies-house'
-			? '/v2/registration/companies-house-check'
-			: '/v2/registration/organisation-name',
+			? '/v2/registration/organisation-correct'
+			: `/v2/registration/${data.matchingOrganisationSource || 'organisation-name'}${data.matchingOrganisationSource === 'organisation-address' && data.manualAddressFrom === 'address-select' ? '?from=address-select' : ''}`,
 		countryItems: [
 			{ value: '', text: 'Choose a country', selected: !data.internationalCountry },
 			...countries.map(country => ({ ...country, selected: country.value === data.internationalCountry }))
@@ -178,6 +179,18 @@ const redirectAfterPost = (req, res, pageId, nextPage, oneLoginPage = false) => 
 	}
 	getData(req).previousPage = pageId
 	res.redirect(nextPage === 'home' ? '/v2/registration' : `/v2/registration/${oneLoginPage ? 'one-login/' : ''}${nextPage}`)
+}
+
+const redirectAfterOrganisationAddress = (req, res, pageId) => {
+	const data = getData(req)
+	if (!isOrganisationEdit(req) && text(data.organisationName).toLowerCase() === 'test limited') {
+		data.matchingOrganisationName = 'Test Limited'
+		data.matchingOrganisationSource = pageId
+		return redirectAfterPost(req, res, pageId, 'org-account-already-exists')
+	}
+	delete data.matchingOrganisationName
+	delete data.matchingOrganisationSource
+	return redirectAfterPost(req, res, pageId, 'organisation-admin')
 }
 
 const renderValidationErrors = (req, res, pageId, messages, inputIds = {}) => {
@@ -702,7 +715,7 @@ module.exports = router => {
 			const fullName = getFullName(data) || 'Test User'
 			resetRegistration(data)
 			Object.assign(data, { email, fullName, registerAdditionalOrganisation: true })
-			return res.redirect('/v2/registration/register-your-organisation')
+			return res.redirect('/v2/registration/companies-house-check')
 		}
 		if (organisation !== 'current-organisation') {
 			resetRegistration(data)
@@ -795,19 +808,13 @@ module.exports = router => {
 	})
 
 	router.get('/v2/registration/register-your-organisation', (req, res) => renderPage(req, res, 'v2/registration/register-your-organisation', 'register-your-organisation'))
-	router.post('/v2/registration/register-your-organisation', (req, res) => redirectAfterPost(req, res, 'register-your-organisation', 'organisation-activities'))
+	router.post('/v2/registration/register-your-organisation', (req, res) => redirectAfterPost(req, res, 'register-your-organisation', 'companies-house-check'))
 
 	router.get('/v2/registration/companies-house-check', (req, res) => {
-		if (getData(req).organisationActivities === 'buyer') {
-			return res.redirect('/v2/registration/registry-check')
-		}
 		renderPage(req, res, 'v2/registration/companies-house-check', 'companies-house-check')
 	})
 	router.post('/v2/registration/companies-house-check', async (req, res) => {
 		const data = getData(req)
-		if (data.organisationActivities === 'buyer') {
-			return res.redirect('/v2/registration/registry-check')
-		}
 		const body = req.body || {}
 		data.hasCompaniesHouseNumber = text(body.hasCompaniesHouseNumber)
 		data.companiesHouseNumber = text(body.companiesHouseNumber)
@@ -833,8 +840,8 @@ module.exports = router => {
 		delete data.organisationDetailsRoute
 		delete data.matchingOrganisationName
 		delete data.matchingOrganisationSource
-		delete data.matchingOrganisationSource
 		delete data.organisationAddressRoute
+		delete data.manualAddressFrom
 		delete data.hasCompletedRegistryCheck
 		delete data.selectedRegistry
 		delete data.registryNumber
@@ -959,11 +966,6 @@ module.exports = router => {
 				organisationName: "Enter your organisation's name"
 			})
 		}
-		if (!isOrganisationEdit(req) && data.organisationName.toLowerCase() === 'test limited') {
-			data.matchingOrganisationName = 'Test Limited'
-			data.matchingOrganisationSource = 'organisation-name'
-			return redirectAfterPost(req, res, 'organisation-name', 'org-account-already-exists')
-		}
 		delete data.matchingOrganisationName
 		delete data.matchingOrganisationSource
 		redirectAfterPost(req, res, 'organisation-name', 'organisation-postcode')
@@ -997,8 +999,7 @@ module.exports = router => {
 				? 'Address lookup is not available. Enter your organisation’s address manually.'
 				: 'We could not look up that postcode just now. Try again.'
 			return renderPage(req, res, 'v2/registration/organisation-postcode', 'organisation-postcode', {
-				serviceError: message,
-				showManualAddressLink: true
+				serviceError: message
 			})
 		}
 		redirectAfterPost(req, res, 'organisation-postcode', 'organisation-address-select')
@@ -1026,8 +1027,8 @@ module.exports = router => {
 		delete data.internationalPostcode
 		delete data.internationalCountry
 		data.selectedOrganisationAddress = selectedAddress
-		data.organisationAddressRoute = selectedAddress === 'manual' ? undefined : 'os-places'
-		redirectAfterPost(req, res, 'organisation-address-select', data.selectedOrganisationAddress === 'manual' ? 'organisation-address' : 'organisation-admin')
+		data.organisationAddressRoute = 'os-places'
+		redirectAfterOrganisationAddress(req, res, 'organisation-address-select')
 	})
 
 	router.get('/v2/registration/organisation-address', (req, res) => renderPage(req, res, 'v2/registration/organisation-address', 'organisation-address'))
@@ -1046,19 +1047,16 @@ module.exports = router => {
 			return renderValidationErrors(req, res, 'organisation-address', errors)
 		}
 		data.organisationAddressRoute = 'manual-uk'
+		if (!isOrganisationEdit(req)) {
+			data.manualAddressFrom = req.query.from === 'address-select' ? 'address-select' : 'postcode'
+		}
 		delete data.internationalAddressLine1
 		delete data.internationalAddressLine2
 		delete data.internationalTown
 		delete data.internationalPostcode
 		delete data.internationalCountry
 		delete data.selectedOrganisationAddress
-		if (!isOrganisationEdit(req) && typeof data.organisationName === 'string' &&
-			data.organisationName.trim().toLowerCase() === 'test limited') {
-			data.matchingOrganisationName = 'Test Limited'
-			data.matchingOrganisationSource = 'manual-address'
-			return redirectAfterPost(req, res, 'organisation-address', 'org-account-already-exists')
-		}
-		redirectAfterPost(req, res, 'organisation-address', 'organisation-admin')
+		redirectAfterOrganisationAddress(req, res, 'organisation-address')
 	})
 
 	router.get('/v2/registration/international-organisation-address', (req, res) => renderPage(req, res, 'v2/registration/international-organisation-address', 'international-organisation-address'))
@@ -1084,13 +1082,7 @@ module.exports = router => {
 		delete data.addressTown
 		delete data.addressPostcode
 		delete data.selectedOrganisationAddress
-		if (!isOrganisationEdit(req) && typeof data.organisationName === 'string' &&
-			data.organisationName.trim().toLowerCase() === 'test limited') {
-			data.matchingOrganisationName = 'Test Limited'
-			data.matchingOrganisationSource = 'manual-address'
-			return redirectAfterPost(req, res, 'international-organisation-address', 'org-account-already-exists')
-		}
-		redirectAfterPost(req, res, 'international-organisation-address', 'organisation-admin')
+		redirectAfterOrganisationAddress(req, res, 'international-organisation-address')
 	})
 
 	router.get('/v2/registration/organisation-admin', (req, res) => renderPage(req, res, 'v2/registration/organisation-admin', 'organisation-admin'))
@@ -1102,8 +1094,7 @@ module.exports = router => {
 				isOrganisationAdmin: 'Select yes if you want to be the administrator for your organisation'
 			}, { isOrganisationAdmin: 'isOrganisationAdmin-yes' })
 		}
-		const nextPage = data.organisationActivities === 'buyer' ? 'organisation-type' : 'organisation-description'
-		redirectAfterPost(req, res, 'organisation-admin', data.isOrganisationAdmin === 'yes' ? nextPage : 'cannot-continue')
+		redirectAfterPost(req, res, 'organisation-admin', data.isOrganisationAdmin === 'yes' ? 'organisation-activities' : 'cannot-continue')
 	})
 
 	router.get('/v2/registration/join-organisation', (req, res) => renderPage(req, res, 'v2/registration/join-organisation', 'join-organisation'))
@@ -1145,36 +1136,13 @@ module.exports = router => {
 				organisationActivities: 'Select whether you want to register your organisation as a buyer, supplier or both'
 			})
 		}
-		if (selectedActivities !== data.organisationActivities) {
-			delete data.hasCompaniesHouseNumber
-			delete data.companiesHouseNumber
-			delete data.companiesHouseDetails
-			delete data.organisationIsCorrect
-			delete data.selectedRegistry
-			delete data.matchingOrganisationName
-			delete data.registryNumber
-			delete data.organisationName
-			delete data.organisationPostcode
-			delete data.organisationAddresses
-			delete data.selectedOrganisationAddress
-			delete data.addressLine1
-			delete data.addressLine2
-			delete data.addressTown
-			delete data.addressPostcode
-			delete data.internationalAddressLine1
-			delete data.internationalAddressLine2
-			delete data.internationalTown
-			delete data.internationalPostcode
-			delete data.internationalCountry
-			delete data.organisationAddressRoute
-			delete data.organisationDetailsRoute
-		}
 		data.organisationActivities = selectedActivities
-		if (data.organisationActivities === 'buyer') {
-			data.organisationDetailsRoute = 'manual'
-			return redirectAfterPost(req, res, 'organisation-activities', 'registry-check')
+		if (selectedActivities === 'buyer') delete data.organisationDescription
+		if (selectedActivities === 'supplier') {
+			delete data.organisationType
+			delete data.devolvedRegulations
 		}
-		redirectAfterPost(req, res, 'organisation-activities', 'companies-house-check')
+		redirectAfterPost(req, res, 'organisation-activities', selectedActivities === 'buyer' ? 'organisation-type' : 'organisation-description')
 	})
 
 	router.get('/v2/registration/organisation-description', (req, res) => renderPage(req, res, 'v2/registration/organisation-description', 'organisation-description'))
@@ -1193,7 +1161,7 @@ module.exports = router => {
 				organisationDescription: 'Select descriptions that apply to your organisation, or select none of these, not both'
 			})
 		}
-		redirectAfterPost(req, res, 'organisation-description', data.organisationActivities === 'both' ? 'organisation-type' : 'devolved-regulations')
+		redirectAfterPost(req, res, 'organisation-description', data.organisationActivities === 'both' ? 'organisation-type' : 'check-answers')
 	})
 
 	router.get('/v2/registration/organisation-type', (req, res) => renderPage(req, res, 'v2/registration/organisation-type', 'organisation-type'))

@@ -4,14 +4,20 @@
 {% set pageName = "Enter your organisation's address" %}
 
 {% block pageTopSection %}
-<a class="govuk-back-link" href="{{ '/v2/edit-organisation-details' if editingOrganisation else '/v2/registration/organisation-address-select' }}">Back</a>
+{% if editingOrganisation %}
+<a class="govuk-back-link" href="/v2/edit-organisation-details">Back</a>
+{% elif addressFrom == 'address-select' %}
+<a class="govuk-back-link" href="/v2/registration/organisation-address-select">Back</a>
+{% else %}
+<a class="govuk-back-link" href="/v2/registration/organisation-postcode">Back</a>
+{% endif %}
 {% endblock %}
 
 {% block pageContent %}
 <h1 class="govuk-heading-l">Enter your organisation's address</h1>
 <p class="govuk-hint">Enter the address where your organisation carries out most of its activities, such as its head office.</p>
 <p class="govuk-body"><a class="govuk-link" href="/{{ version }}/registration/international-organisation-address">Enter a non-UK address</a></p>
-<form method="post" action="/{{ version }}/registration/{{ pageId }}{% if editingOrganisation %}?editOrganisation=true{% endif %}" novalidate>
+<form method="post" action="/{{ version }}/registration/{{ pageId }}{% if editingOrganisation %}?editOrganisation=true{% elif addressFrom == 'address-select' %}?from=address-select{% endif %}" novalidate>
   {{ govukInput({ id: "addressLine1", name: "_organisationEdit[addressLine1]" if editingOrganisation else "addressLine1", label: { text: "Address line 1" }, value: data.addressLine1, errorMessage: errors.addressLine1 }) }}
   {{ govukInput({ id: "addressLine2", name: "_organisationEdit[addressLine2]" if editingOrganisation else "addressLine2", label: { text: "Address line 2 (optional)" }, value: data.addressLine2 }) }}
   {{ govukInput({ id: "addressTown", name: "_organisationEdit[addressTown]" if editingOrganisation else "addressTown", label: { text: "Town or city" }, value: data.addressTown, classes: "govuk-input--width-20", errorMessage: errors.addressTown }) }}

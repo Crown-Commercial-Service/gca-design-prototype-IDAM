@@ -4,7 +4,7 @@
 {% set pageName = "Organisation administrator" %}
 
 {% block pageTopSection %}
-<a class="govuk-back-link" href="/v2/registration/organisation-address-select">Back</a>
+<a class="govuk-back-link" href="/v2/registration/{% if data.organisationDetailsRoute == 'companies-house' %}organisation-correct{% elif data.organisationAddressRoute == 'manual-uk' %}organisation-address{% if data.manualAddressFrom == 'address-select' %}?from=address-select{% endif %}{% elif data.organisationAddressRoute == 'manual-international' %}international-organisation-address{% else %}organisation-address-select{% endif %}">Back</a>
 {% endblock %}
 
 {% block pageContent %}

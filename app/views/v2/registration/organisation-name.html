@@ -4,7 +4,13 @@
 {% set pageName = "Enter your organisation's name" %}
 
 {% block pageTopSection %}
-<a class="govuk-back-link" href="{{ '/v2/edit-organisation-details' if editingOrganisation else '/v2/registration/registry-check' }}">Back</a>
+{% if editingOrganisation %}
+<a class="govuk-back-link" href="/v2/edit-organisation-details">Back</a>
+{% elif data.selectedRegistry and data.selectedRegistry != 'no' %}
+<a class="govuk-back-link" href="/v2/registration/registry-number">Back</a>
+{% else %}
+<a class="govuk-back-link" href="/v2/registration/registry-check">Back</a>
+{% endif %}
 {% endblock %}
 
 {% block pageContent %}

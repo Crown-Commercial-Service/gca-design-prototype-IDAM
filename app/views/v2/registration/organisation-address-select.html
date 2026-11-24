@@ -14,7 +14,7 @@
     idPrefix: "selectedOrganisationAddress",
     name: "selectedOrganisationAddress",
     fieldset: { legend: { text: "Select your organisation's address", classes: "govuk-fieldset__legend--l", isPageHeading: true } },
-    hint: { html: 'If your address is not listed, <a class="govuk-link" href="/' ~ version ~ '/registration/organisation-address">enter your address manually</a>.' },
+    hint: { html: 'If your address is not listed, <a class="govuk-link" href="/' ~ version ~ '/registration/organisation-address?from=address-select">enter your address manually</a>.' },
     items: data.organisationAddresses,
     value: data.selectedOrganisationAddress,
     errorMessage: errors.selectedOrganisationAddress
@@ -24,6 +24,6 @@
 {% else %}
 <h1 class="govuk-heading-l">Select your organisation’s address</h1>
 <p class="govuk-body">We could not find any addresses for {{ data.organisationPostcode }}.</p>
-<p class="govuk-body"><a class="govuk-link" href="/{{ version }}/registration/organisation-address">Enter your organisation’s address manually</a></p>
+<p class="govuk-body"><a class="govuk-link" href="/{{ version }}/registration/organisation-address?from=address-select">Enter your organisation’s address manually</a></p>
 {% endif %}
 {% endblock %}

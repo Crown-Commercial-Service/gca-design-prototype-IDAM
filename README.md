@@ -20,6 +20,14 @@ continues directly to organisation registration or selection according to the
 existing account state; changing a name from check your answers still returns
 to that summary. V1 retains its confirmation page.
 
+In V2, organisation registration starts with the Companies House question,
+followed by registry and address entry when needed. After an organisation is
+identified, a matching account leads to a join request; otherwise the user
+confirms whether they will be an administrator before choosing buyer, supplier
+or both. Buyers complete organisation type and devolved regulations; suppliers
+complete organisation description; both complete all three. UK addresses can
+also be entered manually from the postcode page.
+
 Static styling, API integrations and include macros remain shared. V2 copies
 the GCA and Fleet Portal scripts that contain version-specific cookie paths.
 Both versions retain the existing shared browser-session behaviour; use Setup
