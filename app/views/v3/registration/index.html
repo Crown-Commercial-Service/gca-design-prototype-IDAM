@@ -1,0 +1,47 @@
+{% extends "v3/layouts/main.html" %}
+
+{% set pageName = "GCA Service Login" %}
+
+{% block content %}
+
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if data.loginMethod == "auth0" %}
+      <h1 class="govuk-heading-xl">Sign in or create an account</h1>
+      <div class="govuk-inset-text">You'll need a GCA account to sign in to this service. You can create one if you do not already have one.</div>
+      <p class="govuk-body">When you have an account you can:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>register a buyer or supplier organisation</li>
+        <li>save search criteria</li>
+        <li>sign up for notifications via email</li>
+      </ul>
+      <a class="govuk-button" href="/{{ version }}/registration/sign-up-start">Sign in or create an account</a>
+    {% else %}
+      <h1 class="govuk-heading-xl">Sign in to Government Commercial Agency services</h1>
+      <p class="govuk-body">
+        Everyone must now use GOV.UK One Login to sign in to Government Commercial Agency (GCA) services.
+        This lets you access multiple GCA services using one email address and password.
+      </p>
+      <p class="govuk-body">
+        <a class="govuk-link" href="/{{ version }}/services">See which GCA services you can access</a>.
+      </p>
+      <h2 class="govuk-heading-m">How it works</h2>
+      <ol class="govuk-list govuk-list--number">
+        <li>Sign in or create a GOV.UK One Login</li>
+        <li>Connect to your organisation - the first time you sign in, we will ask for your name to connect you to any existing GCA services you may already use</li>
+      </ol>
+      <h2 class="govuk-heading-m">Before you start</h2>
+      <p class="govuk-body">You will need:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>your work email address (do not use a personal email or a shared team inbox)</li>
+        <li>a mobile phone or authenticator app to receive security codes</li>
+      </ul>
+      <a class="govuk-button" href="/v3/registration/one-login/sign-up-start">Go to GOV.UK One Login</a>
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}

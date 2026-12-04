@@ -19,9 +19,12 @@ router.use((req, res, next) => {
 const express = require('express')
 const v1Router = express.Router()
 const v2Router = express.Router()
+const v3Router = express.Router()
 require('./routes/v1')(v1Router)
 require('./routes/v2')(v2Router)
+require('./routes/v3')(v3Router)
 router.use((req, res, next) => {
+	if (/^\/v3(?:\/|$)/.test(req.path)) return v3Router(req, res, next)
 	if (/^\/v2(?:\/|$)/.test(req.path)) return v2Router(req, res, next)
 	return v1Router(req, res, next)
 })

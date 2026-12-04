@@ -1,0 +1,48 @@
+{% extends "v3/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% set pageName = "Confirm organisation details" %}
+
+{% block pageTopSection %}
+<a class="govuk-back-link" href="/v3/registration/companies-house-check">Back</a>
+{% endblock %}
+
+{% block pageContent %}
+<form method="post" action="/{{ version }}/registration/{{ pageId }}" novalidate>
+  <div class="govuk-form-group">
+    <h1 class="govuk-heading-l">Confirm organisation details</h1>
+    <p class="govuk-hint">Check that the name and address match your organisation.</p>
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Organisation name</dt>
+        <dd class="govuk-summary-list__value">{{ data.companiesHouseDetails.name }}</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Registered office address</dt>
+        <dd class="govuk-summary-list__value">
+          {% set registeredOffice = data.companiesHouseDetails.address %}
+          {% if registeredOffice %}
+            {% if registeredOffice.address_line_1 %}{{ registeredOffice.address_line_1 }}<br>{% endif %}
+            {% if registeredOffice.address_line_2 %}{{ registeredOffice.address_line_2 }}<br>{% endif %}
+            {% if registeredOffice.locality %}{{ registeredOffice.locality }}<br>{% endif %}
+            {% if registeredOffice.region %}{{ registeredOffice.region }}<br>{% endif %}
+            {% if registeredOffice.postal_code %}{{ registeredOffice.postal_code }}<br>{% endif %}
+            {% if registeredOffice.country %}{{ registeredOffice.country }}{% endif %}
+          {% else %}
+            Address not available
+          {% endif %}
+        </dd>
+      </div>
+    </dl>
+    {{ govukRadios({
+      idPrefix: "organisationIsCorrect",
+      name: "organisationIsCorrect",
+      fieldset: { legend: { text: "Are these organisation details correct?", classes: "govuk-fieldset__legend--m" } },
+      items: [{ id: "organisationIsCorrect-yes", value: "yes", text: "Yes" }, { id: "organisationIsCorrect-no", value: "no", text: "No" }],
+      value: data.organisationIsCorrect,
+      errorMessage: errors.organisationIsCorrect
+    }) }}
+  </div>
+  {{ govukButton({ text: "Continue" }) }}
+</form>
+{% endblock %}

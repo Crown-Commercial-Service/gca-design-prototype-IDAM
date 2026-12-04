@@ -1,0 +1,26 @@
+{% extends "v3/layouts/main.html" %}
+{% from "includes/service-list.njk" import serviceList %}
+{% set pageName = organisationDisplay.name ~ " home" %}
+
+{% block content %}
+<nav class="organisation-home__navigation" aria-label="Organisation">
+  <a class="govuk-link govuk-link--no-visited-state" href="/v3/edit-organisation-details">Edit organisation details</a>
+  <a class="govuk-link govuk-!-margin-left-4" href="/v3/registration/sign-out">Sign out</a>
+</nav>
+
+<section class="organisation-home__banner" aria-labelledby="organisation-name">
+  <h1 class="govuk-heading-l govuk-!-margin-bottom-1" id="organisation-name">{{ organisationDisplay.name }}</h1>
+  {% set organisationRoles = { buyer: "Buyer", supplier: "Supplier", both: "Buyer and supplier" } %}
+
+  <p class="govuk-body-s govuk-!-margin-bottom-8"> <a class="govuk-link govuk-link--inverse" href="/v3/registration/select-your-organisation">Change organisation</a></p>
+
+  <p class="govuk-body">Information and tools supporting public procurement.</p>
+</section>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h2 class="govuk-heading-l" id="your-services-heading">Services</h2>
+    {{ serviceList(services, data.organisationActivities) }}
+  </div>
+</div>
+{% endblock %}

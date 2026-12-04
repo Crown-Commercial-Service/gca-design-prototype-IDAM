@@ -1,0 +1,40 @@
+{% extends "v3/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% set pageName = "Invite an organisation administrator" %}
+
+{% set inviteAdminEmailInput %}
+  {{ govukInput({
+    id: "inviteAdminEmail",
+    classes: "govuk-input--width-20",
+    name: "inviteAdminEmail",
+    type: "email",
+    autocomplete: "email",
+    spellcheck: false,
+    label: { text: "Email address" },
+    value: data.inviteAdminEmail,
+    errorMessage: errors.inviteAdminEmail
+  }) }}
+{% endset %}
+
+{% block pageTopSection %}
+<a class="govuk-back-link" href="/v3/registration/organisation-admin">Back</a>
+{% endblock %}
+
+{% block pageContent %}
+<form method="post" action="/{{ version }}/registration/{{ pageId }}" novalidate>
+  {{ govukRadios({
+    idPrefix: "inviteAdmin",
+    name: "inviteAdmin",
+    errorMessage: errors.inviteAdmin,
+    fieldset: { legend: { text: "Do you want to invite someone else to be the organisation administrator?", classes: "govuk-fieldset__legend--l", isPageHeading: true } },
+    items: [
+      { id: "inviteAdmin", value: "yes", text: "Yes", conditional: { html: inviteAdminEmailInput } },
+      { value: "no", text: "No" }
+    ],
+    value: data.inviteAdmin
+  }) }}
+  {{ govukButton({ text: "Continue" }) }}
+</form>
+{% endblock %}
