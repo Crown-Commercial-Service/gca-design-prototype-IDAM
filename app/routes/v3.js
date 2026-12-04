@@ -167,7 +167,7 @@ const redirectAfterPost = (req, res, pageId, nextPage, oneLoginPage = false) => 
 		data.fleetPortalSignedIn = true
 		return res.redirect('/v3/candidates/fleet-portal')
 	}
-	if (hasExistingOrganisations(getData(req)) && getData(req).accountAction !== 'sign-in' &&
+	if (hasExistingOrganisations(getData(req)) &&
 		(['enter-your-name', 'continue-service'].includes(nextPage) ||
 			(oneLoginPage && nextPage === 'account-created'))) {
 		return res.redirect('/v3/registration/select-your-organisation')
@@ -696,12 +696,12 @@ module.exports = router => {
 
 	router.get('/v3/registration/select-your-organisation', (req, res) => {
 		const data = getData(req)
-		if (!hasExistingOrganisations(data) && !data.organisationId && !data.registerAdditionalOrganisation && !data.passwordResetComplete && data.accountAction !== 'sign-in') return res.redirect('/v3/registration/enter-your-name')
+		if (!hasExistingOrganisations(data) && !data.organisationId && !data.registerAdditionalOrganisation && !data.passwordResetComplete) return res.redirect('/v3/registration/enter-your-name')
 		renderPage(req, res, 'v3/registration/select-your-organisation', 'select-your-organisation')
 	})
 	router.post('/v3/registration/select-your-organisation', (req, res) => {
 		const data = getData(req)
-		if (!hasExistingOrganisations(data) && !data.organisationId && !data.registerAdditionalOrganisation && !data.passwordResetComplete && data.accountAction !== 'sign-in') return res.redirect('/v3/registration/enter-your-name')
+		if (!hasExistingOrganisations(data) && !data.organisationId && !data.registerAdditionalOrganisation && !data.passwordResetComplete) return res.redirect('/v3/registration/enter-your-name')
 		const organisation = text((req.body || {})._selectedOrganisation)
 		if (!organisation || (organisation === 'current-organisation' && !data.organisationId)) {
 			return renderPage(req, res, 'v3/registration/select-your-organisation', 'select-your-organisation', {
@@ -744,12 +744,12 @@ module.exports = router => {
 
 	router.get('/v3/registration/enter-your-name', (req, res) => {
 		const data = getData(req)
-		if (hasExistingOrganisations(data) && data.accountAction !== 'sign-in') return res.redirect('/v3/registration/select-your-organisation')
+		if (hasExistingOrganisations(data)) return res.redirect('/v3/registration/select-your-organisation')
 		renderPage(req, res, 'v3/registration/enter-your-name', 'enter-your-name')
 	})
 	router.post('/v3/registration/enter-your-name', (req, res) => {
 		const data = getData(req)
-		if (hasExistingOrganisations(data) && data.accountAction !== 'sign-in') return res.redirect('/v3/registration/select-your-organisation')
+		if (hasExistingOrganisations(data)) return res.redirect('/v3/registration/select-your-organisation')
 		data.fullName = text((req.body || {}).fullName)
 		delete data.firstName
 		delete data.lastName
@@ -762,7 +762,7 @@ module.exports = router => {
 			return res.redirect('/v3/registration/check-answers')
 		}
 		redirectAfterPost(req, res, 'enter-your-name',
-			data.accountAction === 'sign-in' || data.organisationId || data.registerAdditionalOrganisation || data.passwordResetComplete
+			data.organisationId || data.registerAdditionalOrganisation || data.passwordResetComplete
 				? 'select-your-organisation' : 'register-your-organisation')
 	})
 
