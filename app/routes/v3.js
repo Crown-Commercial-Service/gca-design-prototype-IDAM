@@ -72,7 +72,8 @@ const getOrganisationDisplay = data => {
 			data.addressLine1,
 			data.addressLine2,
 			data.addressTown,
-			data.addressPostcode
+			data.addressPostcode,
+			data.addressCountry
 		].filter(Boolean)
 	} else if (data.organisationAddressRoute === 'os-places') {
 		addressLines = (data.selectedOrganisationAddress || '')
@@ -97,7 +98,7 @@ const getOrganisationDisplay = data => {
 const editableOrganisationPages = ['organisation-name', 'organisation-address',
 	'international-organisation-address', 'registry-number']
 const editableOrganisationFields = [
-	'organisationName', 'registryNumber',
+	'organisationName', 'registryNumber', 'addressCountry',
 	'organisationAddressRoute', 'selectedOrganisationAddress',
 	'addressLine1', 'addressLine2', 'addressTown', 'addressPostcode',
 	'internationalAddressLine1', 'internationalAddressLine2', 'internationalTown',
@@ -777,13 +778,9 @@ module.exports = router => {
 	router.post('/v3/registration/org-account-already-exists', (req, res) => {
 		const data = getData(req)
 		data.requestToJoin = text((req.body || {}).requestToJoin)
-		data.shareDetailsConsent = selections((req.body || {}).shareDetailsConsent).filter(value => value === 'yes')
 		const errors = {}
 		if (!['yes', 'no'].includes(data.requestToJoin)) {
 			errors.requestToJoin = 'Select yes if you want to request to join this organisation'
-		}
-		if (data.requestToJoin === 'yes' && !data.shareDetailsConsent.includes('yes')) {
-			errors.shareDetailsConsent = 'Confirm that you understand your name and email address will be shared with the administrator for this organisation'
 		}
 		if (Object.keys(errors).length) {
 			return renderValidationErrors(req, res, 'org-account-already-exists', errors)
@@ -852,6 +849,7 @@ module.exports = router => {
 		delete data.addressLine2
 		delete data.addressTown
 		delete data.addressPostcode
+		delete data.addressCountry
 		delete data.internationalAddressLine1
 		delete data.internationalAddressLine2
 		delete data.internationalTown
@@ -977,16 +975,17 @@ module.exports = router => {
 		data.organisationPostcode = typeof submittedPostcode === 'string' ? submittedPostcode.trim() : ''
 		if (!data.organisationPostcode) {
 			return renderValidationErrors(req, res, 'organisation-postcode', {
-				organisationPostcode: 'Enter a postcode'
+				organisationPostcode: 'Enter UK postcode'
 			})
 		}
 		if (!isUKPostcode(data.organisationPostcode)) {
 			return renderValidationErrors(req, res, 'organisation-postcode', {
-				organisationPostcode: 'Enter a full UK postcode'
+				organisationPostcode: 'Enter UK postcode'
 			})
 		}
 		data.organisationAddresses = []
 		data.selectedOrganisationAddress = undefined
+		delete data.addressCountry
 
 		try {
 			const addresses = await findAddressesByPostcode(data.organisationPostcode)
@@ -1020,6 +1019,7 @@ module.exports = router => {
 		delete data.addressLine2
 		delete data.addressTown
 		delete data.addressPostcode
+		delete data.addressCountry
 		delete data.internationalAddressLine1
 		delete data.internationalAddressLine2
 		delete data.internationalTown
@@ -1037,11 +1037,12 @@ module.exports = router => {
 		data.addressLine2 = text((req.body || {}).addressLine2)
 		data.addressTown = text((req.body || {}).addressTown)
 		data.addressPostcode = text((req.body || {}).addressPostcode)
+		data.addressCountry = text((req.body || {}).addressCountry)
 		const errors = {}
 		if (!data.addressLine1) errors.addressLine1 = 'Enter address line 1, typically the building and street'
 		if (!data.addressTown) errors.addressTown = 'Enter a town or city'
-		if (!data.addressPostcode) errors.addressPostcode = 'Enter a postcode'
-		else if (!isUKPostcode(data.addressPostcode)) errors.addressPostcode = 'Enter a full UK postcode'
+		if (data.addressPostcode && !isUKPostcode(data.addressPostcode)) errors.addressPostcode = 'Enter a full UK postcode'
+		if (!data.addressCountry) errors.addressCountry = 'Enter a country'
 		if (Object.keys(errors).length) {
 			return renderValidationErrors(req, res, 'organisation-address', errors)
 		}
@@ -1080,6 +1081,7 @@ module.exports = router => {
 		delete data.addressLine2
 		delete data.addressTown
 		delete data.addressPostcode
+		delete data.addressCountry
 		delete data.selectedOrganisationAddress
 		redirectAfterOrganisationAddress(req, res, 'international-organisation-address')
 	})
@@ -1103,7 +1105,7 @@ module.exports = router => {
 		data.inviteAdminEmail = text((req.body || {}).inviteAdminEmail)
 		const errors = {}
 		if (!['yes', 'no'].includes(data.inviteAdmin)) {
-			errors.inviteAdmin = 'Select yes if you want to invite someone else to be the organisation administrator'
+			errors.inviteAdmin = 'Select yes if you want to nominate someone to be the organisation administrator'
 		}
 		if (data.inviteAdmin === 'yes') {
 			if (!data.inviteAdminEmail) {
@@ -1117,7 +1119,7 @@ module.exports = router => {
 		if (Object.keys(errors).length) {
 			return renderValidationErrors(req, res, 'invite-admin', errors)
 		}
-		redirectAfterPost(req, res, 'invite-admin', 'cannot-continue')
+		redirectAfterPost(req, res, 'invite-admin', data.inviteAdmin === 'yes' ? 'invite-sent' : 'cannot-continue')
 	})
 
 	router.get('/v3/registration/join-organisation', (req, res) => renderPage(req, res, 'v3/registration/join-organisation', 'join-organisation'))

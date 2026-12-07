@@ -1,8 +1,14 @@
 {% extends "v3/layouts/main.html" %}
-{% set pageName = "Request to access " ~ data.matchingOrganisationName ~ " sent" %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% set pageName = "Request sent" %}
 
 {% block pageContent %}
-<h1 class="govuk-heading-l">{{ pageName }}</h1>
-<p class="govuk-body">An email has been sent to your organisation administrator requesting access to {{ data.matchingOrganisationName }} on your behalf.</p>
-<p class="govuk-body">You will be notified once your request has been approved or rejected by your organisation administrator.</p>
+{{ govukPanel({ titleText: "Request sent" }) }}
+<p class="govuk-body">We have sent your request to join {{ data.matchingOrganisationName }} to your organisation’s administrator.</p>
+<h2 class="govuk-heading-m">What happens next</h2>
+<ol class="govuk-list govuk-list--number">
+  <li>Your administrator will review your request and approve or reject it.</li>
+  <li>We will email{% if data.email %} {{ data.email }}{% else %} you{% endif %} as soon as they respond.</li>
+  <li>Once approved, sign back in to Government Commercial Agency (GCA) services to access the services you need.</li>
+</ol>
 {% endblock %}

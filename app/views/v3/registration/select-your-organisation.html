@@ -4,26 +4,31 @@
 {% set pageName = "Select your organisation" %}
 
 {% block pageContent %}
+<h1 class="govuk-heading-xl">{{ pageName }}</h1>
+{% if data.email %}
+<p class="govuk-body">{{ data.email }}</p>
+{% endif %}
+<p class="govuk-body">Your account is connected to more than one organisation. Select the organisation you want to use now.</p>
 <form method="post" action="/{{ version }}/registration/select-your-organisation" novalidate>
   {% set organisationItems = [] %}
   {% if data.organisationId %}
     {% set organisationItems = organisationItems.concat([{ value: "current-organisation", text: organisationDisplay.name }]) %}
   {% endif %}
   {% if not data.organisationId or organisationDisplay.name != "Test Company LTD" %}
-    {% set organisationItems = organisationItems.concat([{ value: "Test Company LTD", text: "Test Company LTD" }]) %}
+    {% set organisationItems = organisationItems.concat([{ value: "Test Company LTD", text: "Test company LTD", hint: { text: "Administrator" } }]) %}
   {% endif %}
   {% if not data.organisationId or organisationDisplay.name != "Example Council" %}
-    {% set organisationItems = organisationItems.concat([{ value: "Example Council", text: "Example Council" }]) %}
+    {% set organisationItems = organisationItems.concat([{ value: "Example Council", text: "Example council", hint: { text: "Member" } }]) %}
   {% endif %}
+  {% set organisationItems = organisationItems.concat([{ value: "Example Council 2", text: "Example council 2", hint: { text: "Waiting for approval" } }]) %}
   {% set organisationItems = organisationItems.concat([
     { divider: "or" },
-    { value: "new", text: "Register a new organisation" }
+    { value: "new", text: "Add a new organisation", hint: { text: "Find an existing organisation to join, or register a new one." } }
   ]) %}
   {{ govukRadios({
     idPrefix: "selectedOrganisation",
     name: "_selectedOrganisation",
-    fieldset: { legend: { text: pageName, classes: "govuk-fieldset__legend--l", isPageHeading: true } },
-    hint: { text: "Your account is linked to these organisations. Select the organisation you want to use." },
+    fieldset: { legend: { text: pageName, classes: "govuk-visually-hidden" } },
     errorMessage: errors.selectedOrganisation,
     items: organisationItems,
     value: "current-organisation" if data.organisationId else data.selectedOrganisation

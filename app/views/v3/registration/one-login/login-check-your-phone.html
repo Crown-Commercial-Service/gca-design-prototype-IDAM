@@ -11,7 +11,7 @@
 {% block pageContent %}
 <h1 class="govuk-heading-l govuk-!-margin-top-0 govuk-!-margin-bottom-3">Check your phone</h1>
 <div class="govuk-inset-text">
-  We have sent a code to your phone number ending with <span class="govuk-!-font-weight-bold">{{ maskedPhoneNumber | default("066") }}</span>
+  We have sent a code to your phone number ending with <span class="govuk-!-font-weight-bold">{{ maskedPhoneNumber | default("123") }}</span>
 </div>
 <p class="govuk-body">It might take a few minutes to arrive. The code will expire after 15 minutes.</p>
 <form method="post" action="/{{ version }}/registration/one-login/{{ pageId }}" novalidate>

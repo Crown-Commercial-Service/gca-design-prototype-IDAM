@@ -10,21 +10,44 @@
 {% block pageContent %}
 <form method="post" action="/{{ version }}/registration/{{ pageId }}" novalidate>
   <div class="govuk-form-group">
-    <h1 class="govuk-heading-l">Organisation administrator</h1>
-    <p class="govuk-body">The organisation administrator manages their organisation’s access to this service and who can act on its behalf.</p>
-    <div class="govuk-inset-text">
-      <p class="govuk-body">
-        <strong>{{ organisationDisplay.name }}</strong><br>
-        {% for addressLine in organisationDisplay.addressLines %}
-          {{ addressLine }}{% if not loop.last %}<br>{% endif %}
-        {% endfor %}
-      </p>
-    </div>
+    <h1 class="govuk-heading-l">{{ organisationDisplay.name }} is not registered with GCA yet</h1>
+    <p class="govuk-body">We could not find {{ organisationDisplay.name }} on Government Commercial Agency (GCA) services.</p>
+    <p class="govuk-body">Before anyone from your organisation can use GCA services, someone must register it and become its administrator.</p>
+    <details class="govuk-details">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">What an administrator does</span>
+      </summary>
+      <div class="govuk-details__text">
+        <p class="govuk-body">Being an administrator is an ongoing job across all GCA services you use under your organisation. As an administrator, you must:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>approve or reject requests from colleagues who want to join your organisation to access GCA services</li>
+          <li>update or remove access when people join, change roles or leave your organisation</li>
+          <li>keep your organisation’s details up to date</li>
+        </ul>
+      </div>
+    </details>
+    <details class="govuk-details">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">Who should be the administrator</span>
+      </summary>
+      <div class="govuk-details__text">
+        <p class="govuk-body">The administrator should be someone who manages your organisation’s work with GCA, such as a:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>commercial lead</li>
+          <li>procurement manager</li>
+          <li>team head or account owner</li>
+        </ul>
+        <p class="govuk-body">Do not become the administrator if you are a bid writer, junior buyer, or only need to complete one task today.</p>
+      </div>
+    </details>
     {{ govukRadios({
       idPrefix: "isOrganisationAdmin",
       name: "isOrganisationAdmin",
-      fieldset: { legend: { text: "Do you wish to be the administrator for your organisation?", classes: "govuk-fieldset__legend--m" } },
-      items: [{ id: "isOrganisationAdmin-yes", value: "yes", text: "Yes" }, { id: "isOrganisationAdmin-no", value: "no", text: "No" }],
+      fieldset: { legend: { text: "Do you want to become your organisation’s administrator?", classes: "govuk-fieldset__legend--m" } },
+      items: [
+        { id: "isOrganisationAdmin-yes", value: "yes", text: "Yes, I will register the organisation and become its administrator" },
+        { id: "isOrganisationAdmin-no", value: "no", text: "No, someone else in my organisation should be the administrator" }
+      ],
       value: data.isOrganisationAdmin,
       errorMessage: errors.isOrganisationAdmin
     }) }}

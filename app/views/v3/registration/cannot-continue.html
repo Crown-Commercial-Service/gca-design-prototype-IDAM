@@ -1,11 +1,43 @@
 {% extends "v3/layouts/main.html" %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% set pageName = "You cannot continue" %}
+{% if data.isOrganisationAdmin == "no" %}
+  {% set pageName = "You cannot continue until your organisation is registered" %}
+{% elif data.requestToJoin == "no" or data.joinOrganisation == "no" %}
+  {% set pageName = "You cannot continue without connecting to an organisation" %}
+{% endif %}
 
 {% block pageContent %}
+{% if data.isOrganisationAdmin == "no" %}
+<h1 class="govuk-heading-xl">{{ pageName }}</h1>
+<p class="govuk-body">Before you can use Government Commercial Agency (GCA) services, someone with the right permission must register {{ organisationDisplay.name }} and become its administrator.</p>
+<h2 class="govuk-heading-m">What you need to do</h2>
+<ol class="govuk-list govuk-list--number">
+  <li>Find a senior colleague or the person who manages your organisation’s work with GCA, for example a commercial lead, procurement manager or account owner.</li>
+  <li>Ask them to sign in to Government Commercial Agency (GCA) services with their GOV.UK One Login to register {{ organisationDisplay.name }}.</li>
+  <li>Sign back in once they have registered it and request access to the services you need.</li>
+</ol>
+<h2 class="govuk-heading-m">Found out who should be the administrator?</h2>
+<p class="govuk-body">You can go back and nominate an administrator so we can email them an invitation.</p>
+{{ govukButton({ text: "Nominate an administrator", href: "/v3/registration/invite-admin" }) }}
+{% elif data.requestToJoin == "no" or data.joinOrganisation == "no" %}
+<h1 class="govuk-heading-xl">{{ pageName }}</h1>
+<p class="govuk-body">You chose not to request access to {{ data.matchingOrganisationName or organisationDisplay.name }}. Before you can use Government Commercial Agency (GCA) services, your work email{% if data.email %} ({{ data.email }}){% endif %} must be connected to an organisation.</p>
+<h2 class="govuk-heading-m">If you searched for the wrong organisation</h2>
+<p class="govuk-body">You can search again using different details, for example a different Companies House number or organisation name.</p>
+{{ govukButton({ text: "Return to the start", href: "/v3/registration/register-your-organisation" }) }}
+<h2 class="govuk-heading-m">If you need help connecting to your organisation</h2>
+<p class="govuk-body">Contact the GCA support team if:</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>you have a problem connecting to your existing GCA services</li>
+  <li>your organisation’s administrator has left and you cannot get access approved</li>
+</ul>
+<p class="govuk-body">Contact the <a class="govuk-link" href="https://www.gca.gov.uk/contact" target="_blank" rel="noreferrer noopener">GCA customer service centre (opens in a new tab)</a>.</p>
+{% else %}
 <h1 class="govuk-heading-xl">You cannot continue</h1>
 <p class="govuk-body">You cannot continue with this registration. Contact your organisation administrator for help.</p>
 <form method="post" action="/{{ version }}/registration/{{ pageId }}" novalidate>
   {{ govukButton({ text: "Return to the start" }) }}
 </form>
+{% endif %}
 {% endblock %}

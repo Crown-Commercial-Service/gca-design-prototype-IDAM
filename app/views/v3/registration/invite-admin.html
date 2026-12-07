@@ -13,6 +13,7 @@
     autocomplete: "email",
     spellcheck: false,
     label: { text: "Email address" },
+    hint: { text: "Do not enter a personal email or shared team inbox." },
     value: data.inviteAdminEmail,
     errorMessage: errors.inviteAdminEmail
   }) }}
@@ -28,10 +29,11 @@
     idPrefix: "inviteAdmin",
     name: "inviteAdmin",
     errorMessage: errors.inviteAdmin,
-    fieldset: { legend: { text: "Do you want to invite someone else to be the organisation administrator?", classes: "govuk-fieldset__legend--l", isPageHeading: true } },
+    fieldset: { legend: { text: "Do you want to nominate someone to be administrator?", classes: "govuk-fieldset__legend--l", isPageHeading: true } },
+    hint: { text: "If you know who should manage GCA access for " ~ organisationDisplay.name ~ ", we can email them an invitation to register your organisation." },
     items: [
-      { id: "inviteAdmin", value: "yes", text: "Yes", conditional: { html: inviteAdminEmailInput } },
-      { value: "no", text: "No" }
+      { id: "inviteAdmin", value: "yes", text: "Yes, I do want to nominate someone", conditional: { html: inviteAdminEmailInput } },
+      { value: "no", text: "No, I do not want to nominate someone" }
     ],
     value: data.inviteAdmin
   }) }}

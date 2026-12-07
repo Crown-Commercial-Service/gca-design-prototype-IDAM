@@ -1,8 +1,19 @@
 {% extends "v3/layouts/main.html" %}
-{% set pageName = "Your request to join Test AH has been sent" %}
+{% set pageName = "Nomination sent" if data.inviteAdmin == "yes" else "Request sent" %}
 
 {% block pageContent %}
-<h1 class="govuk-heading-xl">Your request to join Test AH has been sent</h1>
-<p class="govuk-body">You'll receive an email about your request.</p>
-<p class="govuk-body"><a class="govuk-link" href="/{{ version }}/registration">Go back to my account</a></p>
+{% if data.inviteAdmin == "yes" %}
+<h1 class="govuk-heading-xl">Nomination sent</h1>
+<p class="govuk-body">We have sent an email to {{ data.inviteAdminEmail }}.</p>
+<h2 class="govuk-heading-m">What happens next</h2>
+<ol class="govuk-list govuk-list--number">
+  <li>Your colleague must open the email and complete the registration for {{ organisationDisplay.name }}.</li>
+  <li>Once they have registered your organisation, sign back in to Government Commercial Agency (GCA) services with your GOV.UK One Login.</li>
+  <li>You can then request access to the services you need, and your administrator will approve it.</li>
+</ol>
+{% else %}
+<h1 class="govuk-heading-xl">Your request to join {{ data.matchingOrganisationName or "the organisation" }} has been sent</h1>
+<p class="govuk-body">You will get an email when your organisation’s administrator responds to your request.</p>
+{% endif %}
+<p class="govuk-body"><a class="govuk-link" href="/{{ version }}/registration/{{ 'select-your-organisation' if data.registerAdditionalOrganisation else 'register-your-organisation' }}">Go back to my account</a></p>
 {% endblock %}

@@ -1,6 +1,6 @@
 {% extends "v3/layouts/main.html" %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
-{% set pageName = "Register a new organisation" if data.registerAdditionalOrganisation else "You are not currently associated with an organisation" %}
+{% set pageName = "Register a new organisation" if data.registerAdditionalOrganisation else "You are not connected to an organisation yet" %}
 
 {% block pageTopSection %}
 <a class="govuk-back-link" href="{{ '/v3/registration/select-your-organisation' if data.registerAdditionalOrganisation else '/v3/registration/enter-your-name' }}">Back</a>
@@ -12,21 +12,32 @@
 <p class="govuk-body">Your account is already linked to other organisations. You can register a new organisation using the same account.</p>
 <p class="govuk-body">You will need to be an administrator for the new organisation. You will be responsible for managing who can access its account.</p>
 <p class="govuk-body">If you do not want to be an administrator, ask someone else at your organisation to register it. They can then invite you to join.</p>
-{% else %}
-<p class="govuk-body">If you wish to register a new organisation, you will need to provide some additional information.</p>
-<p class="govuk-body">You will be required to be the administrator of the organisation you wish to register.</p>
-<p class="govuk-body">If you do not wish to be an administrator for your organisation, you will need to notify someone at your organisation to register first. They will then be able to invite you to act on your organisations behalf</p>
-{% endif %}
-
 <h2 class="govuk-heading-m">Registering your organisation</h2>
 <p class="govuk-body">The following screens will take you through the process step by step.</p>
-<p class="govuk-body">You’ll need information about your organisation, including:</p>
+<p class="govuk-body">You will need information about your organisation, including:</p>
 <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-6">
   <li>its Companies House or other registration number, if it has one</li>
   <li>its address</li>
   <li>its role in public procurement, such as buyer, supplier or both</li>
 </ul>
+{% else %}
+<p class="govuk-body">We could not connect{% if data.email %} {{ data.email }}{% else %} your account{% endif %} to an organisation.</p>
+<p class="govuk-body">Before you can use Government Commercial Agency (GCA) services, we need to connect you to the organisation you work for.</p>
+<p class="govuk-body">We will ask for a few details to check if your organisation is already registered.</p>
+<h2 class="govuk-heading-m">What you will need</h2>
+<p class="govuk-body">You will need information about your organisation, including:</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>its Companies House or other registration number, if it has one</li>
+  <li>its address</li>
+</ul>
+<h2 class="govuk-heading-m">What happens next</h2>
+<p class="govuk-body">If your organisation is:</p>
+<ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-6">
+  <li>already registered: you can request access from your organisation’s administrator</li>
+  <li>not registered yet: we will help you register it, or let you nominate someone else to do it</li>
+</ul>
+{% endif %}
 <form method="post" action="/{{ version }}/registration/{{ pageId }}" novalidate>
-  {{ govukButton({ text: "Register your organisation" }) }}
+  {{ govukButton({ text: "Continue" if not data.registerAdditionalOrganisation else "Register your organisation" }) }}
 </form>
 {% endblock %}

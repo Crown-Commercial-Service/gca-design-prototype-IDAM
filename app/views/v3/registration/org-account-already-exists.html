@@ -1,5 +1,5 @@
 {% extends "v3/layouts/main.html" %}
-{% set pageName = "An organisation account already exists for " ~ data.matchingOrganisationName %}
+{% set pageName = data.matchingOrganisationName ~ " is already registered" %}
 
 {% block pageTopSection %}
 <a class="govuk-back-link" href="{{ backUrl }}">Back</a>
@@ -11,24 +11,25 @@
 
 {% block pageContent %}
 <h1 class="govuk-heading-l">{{pageName}}</h1>
-<p class="govuk-body">An organisation account for {{ data.matchingOrganisationName }} already exists.</p>
-<p class="govuk-body">You will not be able to create a new account for this organisation. Instead you can request to join the existing account.</p>
+<p class="govuk-body">Someone from {{ data.matchingOrganisationName }} has already registered this organisation on Government Commercial Agency (GCA) services.</p>
+<p class="govuk-body">To use GCA services, you must ask your organisation’s administrator to approve your access.</p>
+<h2 class="govuk-heading-m">What happens when you request access</h2>
+<ul class="govuk-list govuk-list--bullet">
+  <li>we will send a request to your administrator with your name{% if userFullName %} ({{ userFullName }}){% endif %} and work email address{% if data.email %} ({{ data.email }}){% endif %}</li>
+  <li>you will get an email once your administrator approves or rejects your request</li>
+</ul>
 
 <form method="post" action="/{{ version }}/registration/{{ pageId }}" novalidate>
   {{ govukRadios({
     idPrefix: "requestToJoin",
     name: "requestToJoin",
     errorMessage: errors.requestToJoin,
-    fieldset: { legend: { text: "Would you like to request to join " ~ data.matchingOrganisationName ~ "?", classes: "govuk-fieldset__legend--m" } },
-    items: [{ value: "yes", text: "Yes" }, { value: "no", text: "No" }],
+    fieldset: { legend: { text: "Do you want to request access to " ~ data.matchingOrganisationName ~ "?", classes: "govuk-fieldset__legend--m" } },
+    items: [
+      { value: "yes", text: "Yes, send a request to join " ~ data.matchingOrganisationName },
+      { value: "no", text: "No, this is not my organisation" }
+    ],
     value: data.requestToJoin
-  }) }}
-  {{ govukCheckboxes({
-    idPrefix: "shareDetailsConsent",
-    name: "shareDetailsConsent",
-    errorMessage: errors.shareDetailsConsent,
-    items: [{ value: "yes", text: "I understand that my name and email address will be shared with the administrator for this organisation" }],
-    values: data.shareDetailsConsent
   }) }}
   {{ govukButton({ text: "Continue" }) }}
 </form>

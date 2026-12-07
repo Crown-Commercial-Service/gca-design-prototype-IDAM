@@ -1,22 +1,29 @@
 {% extends "v3/layouts/main.html" %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/panel/macro.njk" import govukPanel %}
-{% set pageName = "Organisation account created" %}
+{% set pageName = "Organisation registered" %}
 {% set mainClasses = "govuk-main-wrapper--l" %}
 
 {% block pageContent %}
 {% set organisationIdHtml %}
-  Your organisation ID<br><strong>{{ data.organisationId }}</strong>
+  Your organisation ID {{ data.organisationId }}
 {% endset %}
 {{ govukPanel({
   classes: "organisation-account-confirmation",
-  titleText: "Organisation account created",
+  titleText: "Organisation registered",
   html: organisationIdHtml
 }) }}
-<p class="govuk-body">You have created a <strong>{% if data.organisationActivities == "buyer" %}buyer{% elif data.organisationActivities == "supplier" %}supplier{% elif data.organisationActivities == "both" %}buyer and supplier{% endif %}</strong> organisation account for <strong>{{ organisationDisplay.name }}</strong>.</p>
+<p class="govuk-body">You have registered {{ organisationDisplay.name }} as {% if data.organisationActivities == "buyer" %}a buyer{% elif data.organisationActivities == "supplier" %}a supplier{% elif data.organisationActivities == "both" %}both a buyer and a supplier{% endif %} on Government Commercial Agency (GCA) services.</p>
 <h2 class="govuk-heading-m">What happens next</h2>
 {% if data.isOrganisationAdmin == "yes" %}
-  <p class="govuk-body">You are the administrator for {{ organisationDisplay.name }}. You are responsible for managing who can access the service and act on your organisation's behalf.</p>
+  <p class="govuk-body">You are now the administrator for {{ organisationDisplay.name }}.</p>
+  <p class="govuk-body">From your organisation home page, you can:</p>
+  <ul class="govuk-list govuk-list--bullet">
+    <li>approve or reject requests from colleagues who want to access GCA services</li>
+    <li>manage what each user can see and do</li>
+    <li>update your organisation’s details</li>
+    <li>open the GCA service you need to use</li>
+  </ul>
 {% endif %}
 
 {% if data.entryPoint == "candidate" and data.candidateServiceName != "GCA" %}
@@ -28,7 +35,7 @@
 {% else %}
   <p class="govuk-body">You can now continue to your organisation home page.</p>
   {{ govukButton({
-    text: "Continue to your GCA account home",
+    text: "Go to organisation home page",
     href: "/v3/organisation-home"
   }) }}
 {% endif %}

@@ -1,7 +1,7 @@
 {% extends "v3/layouts/main.html" %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
-{% set pageName = "What do you want to register your organisation as?" %}
+{% set pageName = "What are you registering your organisation as?" %}
 
 {% block pageTopSection %}
 <a class="govuk-back-link" href="/v3/registration/organisation-admin">Back</a>
@@ -15,10 +15,10 @@
     errorMessage: errors.organisationActivities,
     fieldset: { legend: { text: pageName, classes: "govuk-fieldset__legend--l", isPageHeading: true } },
     items: [
-      { value: "buyer", text: "Buyer", hint: { text: "An organisation that publishes notices to buy goods, works, services or utilities." } },
-      { value: "supplier", text: "Supplier", hint: { text: "An organisation or sole trader that searches for tenders and bids to supply goods, works, services or utilities." } },
+      { value: "buyer", text: "As a buyer", hint: { text: "An organisation that buys goods, works or services, or publishes tender notices." } },
+      { value: "supplier", text: "As a supplier", hint: { text: "A business, charity or sole trader that searches for tenders and bids to supply goods, works or services." } },
       { divider: "or" },
-      { value: "both", text: "Both" }
+      { value: "both", text: "As both a buyer and supplier", hint: { text: "An organisation that both buys and supplies goods, works or services." } }
     ],
     value: data.organisationActivities
   }) }}
