@@ -1,0 +1,39 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+{% set backUrl = "/v4/my-account" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}What do you want to register your organisation as? - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<form method="post" action="/v4/registration/organisation-type" novalidate>
+			<div class="govuk-form-group {% if errors.v4OrgRole %}govuk-form-group--error{% endif %}">
+				<fieldset class="govuk-fieldset" {% if errors.v4OrgRole %}aria-describedby="v4OrgRole-error"{% endif %}>
+					<legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+						<h1 class="govuk-fieldset__heading" id="content-start">What do you want to register your organisation as?</h1>
+					</legend>
+					{% if errors.v4OrgRole %}
+					<p class="govuk-error-message" id="v4OrgRole-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4OrgRole.text }}</p>
+					{% endif %}
+					<div class="govuk-radios" data-module="govuk-radios">
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v4OrgRole" name="v4OrgRole" type="radio" value="buyer" aria-describedby="v4OrgRole-item-hint" {% if data.v4OrgRole == "buyer" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v4OrgRole">Buyer</label>
+							<div id="v4OrgRole-item-hint" class="govuk-hint govuk-radios__hint">A contracting authority who publishes notices to buy goods, works, services or utilities</div>
+						</div>
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v4OrgRole-2" name="v4OrgRole" type="radio" value="supplier" aria-describedby="v4OrgRole-2-item-hint" {% if data.v4OrgRole == "supplier" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v4OrgRole-2">Supplier</label>
+							<div id="v4OrgRole-2-item-hint" class="govuk-hint govuk-radios__hint">An organisation or sole trader who searches for tenders and submits bids to supply goods, works, services or utilities</div>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

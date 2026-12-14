@@ -1,0 +1,43 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+{% set backUrl = "/v4/registration/where-registered" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}Select your organisation's registry - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<form method="post" action="/v4/registration/organisation-registry" novalidate>
+			<div class="govuk-form-group {% if errors.v4NonUkRegistry %}govuk-form-group--error{% endif %}">
+				<fieldset class="govuk-fieldset" aria-describedby="v4NonUkRegistry-hint{% if errors.v4NonUkRegistry %} v4NonUkRegistry-error{% endif %}">
+					<legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+						<h1 class="govuk-fieldset__heading" id="content-start">Select your organisation's registry</h1>
+					</legend>
+					<div id="v4NonUkRegistry-hint" class="govuk-hint">Select one then enter the registration number</div>
+					{% if errors.v4NonUkRegistry %}
+					<p class="govuk-error-message" id="v4NonUkRegistry-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4NonUkRegistry.text }}</p>
+					{% endif %}
+					<div class="govuk-radios govuk-radios--conditional" data-module="govuk-radios">
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v4NonUkRegistry" name="v4NonUkRegistry" type="radio" value="Other" data-aria-controls="conditional-non-uk-number" {% if data.v4NonUkRegistry == "Other" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v4NonUkRegistry">Other</label>
+						</div>
+						<div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-non-uk-number">
+							<div class="govuk-form-group {% if errors.v4NonUkRegistryNumber %}govuk-form-group--error{% endif %}">
+								<label class="govuk-label" for="v4NonUkRegistryNumber">Registration number</label>
+								{% if errors.v4NonUkRegistryNumber %}
+								<p class="govuk-error-message" id="v4NonUkRegistryNumber-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4NonUkRegistryNumber.text }}</p>
+								{% endif %}
+								<input class="govuk-input govuk-input--width-20 {% if errors.v4NonUkRegistryNumber %}govuk-input--error{% endif %}" id="v4NonUkRegistryNumber" name="v4NonUkRegistryNumber" type="text" value="{{ data.v4NonUkRegistryNumber }}" spellcheck="false"{% if errors.v4NonUkRegistryNumber %} aria-describedby="v4NonUkRegistryNumber-error"{% endif %}>
+							</div>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

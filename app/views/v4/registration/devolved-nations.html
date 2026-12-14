@@ -1,0 +1,43 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+{% set backUrl = "/v4/registration/devolved-regulations" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}Select which devolved nation regulations apply - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<form method="post" action="/v4/registration/devolved-nations" novalidate>
+			<div class="govuk-form-group {% if errors.v4DevolvedNations %}govuk-form-group--error{% endif %}">
+				<fieldset class="govuk-fieldset" aria-describedby="v4DevolvedNations-hint{% if errors.v4DevolvedNations %} v4DevolvedNations-error{% endif %}">
+					<legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+						<h1 class="govuk-fieldset__heading" id="content-start">Select which devolved nation regulations apply</h1>
+					</legend>
+					<div id="v4DevolvedNations-hint" class="govuk-hint">Read the <a href="#" target="_blank" class="govuk-link">devolved contracting authorities guidance (opens in new tab)</a>.</div>
+					{% if errors.v4DevolvedNations %}
+					<p class="govuk-error-message" id="v4DevolvedNations-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4DevolvedNations.text }}</p>
+					{% endif %}
+					<div class="govuk-checkboxes" data-module="govuk-checkboxes">
+						<input type="hidden" name="v4DevolvedNations" value="_unchecked">
+						<div class="govuk-checkboxes__item">
+							<input class="govuk-checkboxes__input" id="v4DevolvedNations" name="v4DevolvedNations" type="checkbox" value="Northern Ireland" {% if "Northern Ireland" in (data.v4DevolvedNations or []) %}checked{% endif %}>
+							<label class="govuk-label govuk-checkboxes__label" for="v4DevolvedNations">Northern Ireland</label>
+						</div>
+						<div class="govuk-checkboxes__item">
+							<input class="govuk-checkboxes__input" id="v4DevolvedNations-2" name="v4DevolvedNations" type="checkbox" value="Scotland" {% if "Scotland" in (data.v4DevolvedNations or []) %}checked{% endif %}>
+							<label class="govuk-label govuk-checkboxes__label" for="v4DevolvedNations-2">Scotland</label>
+						</div>
+						<div class="govuk-checkboxes__item">
+							<input class="govuk-checkboxes__input" id="v4DevolvedNations-3" name="v4DevolvedNations" type="checkbox" value="Wales" {% if "Wales" in (data.v4DevolvedNations or []) %}checked{% endif %}>
+							<label class="govuk-label govuk-checkboxes__label" for="v4DevolvedNations-3">Wales</label>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

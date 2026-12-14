@@ -1,0 +1,26 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+{% set backUrl = "/v4/registration/matches-found" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}Enter your organisation's email address - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<h1 class="govuk-heading-l" id="content-start">Enter your organisation's email address</h1>
+		<p class="govuk-body">Where possible, use a shared inbox that other team members can access</p>
+		<form method="post" action="/v4/registration/organisation-email" novalidate>
+			<div class="govuk-form-group {% if errors.v4OrganisationEmail %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label govuk-visually-hidden" for="v4OrganisationEmail">Organisation email address</label>
+				{% if errors.v4OrganisationEmail %}
+				<p class="govuk-error-message" id="v4OrganisationEmail-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4OrganisationEmail.text }}</p>
+				{% endif %}
+				<input class="govuk-input govuk-!-width-one-half {% if errors.v4OrganisationEmail %}govuk-input--error{% endif %}" id="v4OrganisationEmail" name="v4OrganisationEmail" type="email" value="{{ data.v4OrganisationEmail }}" spellcheck="false" autocomplete="email"{% if errors.v4OrganisationEmail %} aria-describedby="v4OrganisationEmail-error"{% endif %}>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

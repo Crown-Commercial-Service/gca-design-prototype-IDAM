@@ -1,0 +1,30 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+{% set backUrl = data.v4BackToName or "/v4/registration/companies-house-number" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}Enter your organisation's name - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<h1 class="govuk-heading-l" id="content-start">Enter your organisation's name</h1>
+		{% if data.v4IdentifierRoute == "companies-house" %}
+		<p class="govuk-body">As registered on Companies House if incorporated, or the trading name of the company.</p>
+		{% else %}
+		<p class="govuk-body">If you're a department, agency or public body on the <a href="https://www.gov.uk/government/organisations" target="_blank" class="govuk-link">GOV.UK organisations list (opens in a new tab)</a>, use the exact name shown. If not, use your full official name. For example, HM Revenue &amp; Customs not HMRC.</p>
+		{% endif %}
+		<form method="post" action="/v4/registration/organisation-name" novalidate>
+			<div class="govuk-form-group {% if errors.v4OrganisationName %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label govuk-visually-hidden" for="v4OrganisationName">Organisation name</label>
+				{% if errors.v4OrganisationName %}
+				<p class="govuk-error-message" id="v4OrganisationName-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4OrganisationName.text }}</p>
+				{% endif %}
+				<input class="govuk-input govuk-!-width-one-half {% if errors.v4OrganisationName %}govuk-input--error{% endif %}" id="v4OrganisationName" name="v4OrganisationName" type="text" value="{{ data.v4OrganisationName }}" spellcheck="false"{% if errors.v4OrganisationName %} aria-describedby="v4OrganisationName-error"{% endif %}>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

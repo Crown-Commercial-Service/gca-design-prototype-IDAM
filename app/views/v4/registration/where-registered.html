@@ -1,0 +1,32 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+{% set backUrl = "/v4/registration/registries" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}Select where your organisation is registered - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<h1 class="govuk-heading-l" id="content-start">Select where your organisation is registered</h1>
+		<form method="post" action="/v4/registration/where-registered" novalidate>
+			<div class="govuk-form-group {% if errors.v4RegisteredCountry %}govuk-form-group--error{% endif %}">
+				{% if errors.v4RegisteredCountry %}
+				<p class="govuk-error-message" id="v4RegisteredCountry-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4RegisteredCountry.text }}</p>
+				{% endif %}
+				<label class="govuk-label govuk-visually-hidden" for="v4RegisteredCountry">Country or region where your organisation is registered</label>
+				<select class="govuk-select {% if errors.v4RegisteredCountry %}govuk-select--error{% endif %}" id="v4RegisteredCountry" name="v4RegisteredCountry"{% if errors.v4RegisteredCountry %} aria-describedby="v4RegisteredCountry-error"{% endif %}>
+					<option value="" {% if not data.v4RegisteredCountry %}selected{% endif %}>Select an option</option>
+					{% for country in countryItems %}
+					{% if country.value %}
+					<option value="{{ country.value }}" {% if data.v4RegisteredCountry == country.value %}selected{% endif %}>{{ country.text }}</option>
+					{% endif %}
+					{% endfor %}
+				</select>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "v5/layouts/main.html" %}
+
+{% set backUrl = "/v5/registration/organisation-name" %}
+
+{% set pageName = "Matches found" %}
+
+{% block pageTopSection %}
+<a class="govuk-back-link" href="{{ backUrl }}">Back</a>
+{% endblock %}
+
+{% block pageContent %}
+		<form method="post" action="/v5/registration/matches-found" novalidate>
+			<div class="govuk-form-group {% if errors.v5MatchChoice %}govuk-form-group--error{% endif %}">
+				<fieldset class="govuk-fieldset" {% if errors.v5MatchChoice %}aria-describedby="v5MatchChoice-error"{% endif %}>
+					<legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+						<h1 class="govuk-fieldset__heading" id="content-start">Matches found</h1>
+					</legend>
+					<p class="govuk-body">10 registered organisations found that match the name you entered.</p>
+					<p class="govuk-body">Register the name you entered or request to join an already registered organisation.</p>
+					{% if errors.v5MatchChoice %}
+					<p class="govuk-error-message" id="v5MatchChoice-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v5MatchChoice.text }}</p>
+					{% endif %}
+					<h2 class="govuk-heading-s govuk-!-margin-bottom-2">Register</h2>
+					<div class="govuk-radios govuk-!-margin-bottom-4" data-module="govuk-radios">
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v5MatchChoice" name="v5MatchChoice" type="radio" value="register" {% if data.v5MatchChoice == "register" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v5MatchChoice">{{ data.v5OrganisationName or "Your organisation" }}</label>
+						</div>
+					</div>
+					<h2 class="govuk-heading-s govuk-!-margin-bottom-2">Request to join</h2>
+					<div class="govuk-radios" data-module="govuk-radios">
+						{% for match in matchingOrganisations %}
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v5MatchChoice-join-{{ loop.index }}" name="v5MatchChoice" type="radio" value="join:{{ match }}" {% if data.v5MatchChoice == "join:" + match %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v5MatchChoice-join-{{ loop.index }}">{{ match }}</label>
+						</div>
+						{% endfor %}
+					</div>
+				</fieldset>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+{% endblock %}

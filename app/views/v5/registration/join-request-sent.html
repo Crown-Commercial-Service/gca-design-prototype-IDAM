@@ -1,0 +1,15 @@
+{% extends "v5/layouts/main.html" %}
+
+{% set backUrl = "/v5/registration/join-request" %}
+
+{% set pageName = "Your request to join " ~ data.v5JoinOrganisation ~ " has been sent" %}
+
+{% block pageTopSection %}
+<a class="govuk-back-link" href="{{ backUrl }}">Back</a>
+{% endblock %}
+
+{% block pageContent %}
+		<h1 class="govuk-heading-l" id="content-start">Your request to join {{ data.v5JoinOrganisation }} has been sent</h1>
+		<p class="govuk-body">You&rsquo;ll receive an email about your request.</p>
+		<p class="govuk-body"><a href="/v5/registration/register-your-organisation" class="govuk-link">Go back to the start</a></p>
+{% endblock %}

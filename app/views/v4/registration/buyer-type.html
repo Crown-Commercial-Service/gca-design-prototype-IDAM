@@ -1,0 +1,55 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+{% set backUrl = "/v4/registration/organisation-address" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}Select your buyer organisation type - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<form method="post" action="/v4/registration/buyer-type" novalidate>
+			<div class="govuk-form-group {% if errors.v4BuyerType %}govuk-form-group--error{% endif %}">
+				<fieldset class="govuk-fieldset" aria-describedby="v4BuyerType-hint{% if errors.v4BuyerType %} v4BuyerType-error{% endif %}">
+					<legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+						<h1 class="govuk-fieldset__heading" id="content-start">Select your buyer organisation type</h1>
+					</legend>
+					<div id="v4BuyerType-hint" class="govuk-hint">Decide on your organisation type, as defined in the <a href="#" target="_blank" class="govuk-link">contracting authority definition guidance (opens in new tab)</a>.</div>
+					{% if errors.v4BuyerType %}
+					<p class="govuk-error-message" id="v4BuyerType-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4BuyerType.text }}</p>
+					{% endif %}
+					<div class="govuk-radios" data-module="govuk-radios">
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v4BuyerType" name="v4BuyerType" type="radio" value="central-government" aria-describedby="v4BuyerType-item-hint" {% if data.v4BuyerType == "central-government" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v4BuyerType">Central government - UK or devolved administrations</label>
+							<div id="v4BuyerType-item-hint" class="govuk-hint govuk-radios__hint">Public authorities including arm's-length bodies and trading funds</div>
+						</div>
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v4BuyerType-2" name="v4BuyerType" type="radio" value="regional-local" aria-describedby="v4BuyerType-2-item-hint" {% if data.v4BuyerType == "regional-local" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v4BuyerType-2">Regional and local public authority (sub-central) - UK or devolved administrations</label>
+							<div id="v4BuyerType-2-item-hint" class="govuk-hint govuk-radios__hint">Includes councils, charities, educational institutions, housing associations and blue light organisations</div>
+						</div>
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v4BuyerType-3" name="v4BuyerType" type="radio" value="public-undertaking" aria-describedby="v4BuyerType-3-item-hint" {% if data.v4BuyerType == "public-undertaking" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v4BuyerType-3">Public undertaking</label>
+							<div id="v4BuyerType-3-item-hint" class="govuk-hint govuk-radios__hint">A commercial organisation subject to public oversight, providing utilities to the public. For example, transport networks operating commercially.</div>
+						</div>
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v4BuyerType-4" name="v4BuyerType" type="radio" value="private-utility" aria-describedby="v4BuyerType-4-item-hint" {% if data.v4BuyerType == "private-utility" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v4BuyerType-4">Private utility</label>
+							<div id="v4BuyerType-4-item-hint" class="govuk-hint govuk-radios__hint">A private company with a special or exclusive right to provide utilities to the public. For example, private companies supplying electricity.</div>
+						</div>
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v4BuyerType-5" name="v4BuyerType" type="radio" value="other" aria-describedby="v4BuyerType-5-item-hint" {% if data.v4BuyerType == "other" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v4BuyerType-5">Other - only applies to non-contracting authorities establishing a dynamic market</label>
+							<div id="v4BuyerType-5-item-hint" class="govuk-hint govuk-radios__hint">Does not apply to local authority subsidiaries or limited companies connected to a public authority</div>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

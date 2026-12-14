@@ -1,0 +1,37 @@
+{% extends "v5/layouts/main.html" %}
+{% set pageName = data.matchingOrganisationName ~ " is already registered" %}
+
+{% block pageTopSection %}
+<a class="govuk-back-link" href="{{ backUrl }}">Back</a>
+{% endblock %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+
+{% block pageContent %}
+<h1 class="govuk-heading-l">{{pageName}}</h1>
+<p class="govuk-body">Someone from {{ data.matchingOrganisationName }} has already registered this organisation on Government Commercial Agency (GCA) services.</p>
+<p class="govuk-body">To use GCA services, you must ask your organisation’s administrator to approve your access.</p>
+<h2 class="govuk-heading-m">What happens when you request access</h2>
+<ul class="govuk-list govuk-list--bullet">
+  <li>we will send a request to your administrator with your name{% if userFullName %} ({{ userFullName }}){% endif %} and work email address{% if data.email %} ({{ data.email }}){% endif %}</li>
+  <li>you will get an email once your administrator approves or rejects your request</li>
+</ul>
+
+<form method="post" action="/{{ version }}/registration/{{ pageId }}" novalidate>
+  {{ govukRadios({
+    idPrefix: "requestToJoin",
+    name: "requestToJoin",
+    errorMessage: errors.requestToJoin,
+    fieldset: { legend: { text: "Do you want to request access to " ~ data.matchingOrganisationName ~ "?", classes: "govuk-fieldset__legend--m" } },
+    items: [
+      { value: "yes", text: "Yes, send a request to join " ~ data.matchingOrganisationName },
+      { value: "no", text: "No, this is not my organisation" }
+    ],
+    value: data.requestToJoin
+  }) }}
+  {{ govukButton({ text: "Continue" }) }}
+</form>
+
+{% endblock %}

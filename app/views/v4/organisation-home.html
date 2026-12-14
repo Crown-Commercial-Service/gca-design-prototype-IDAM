@@ -1,0 +1,59 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "full" %}
+{% set backUrl = "/v4/my-account" %}
+
+{% block pageTitle %}Organisation home - {{ organisation.name }} - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+<div class="fts-org-home-panel">
+	<p class="govuk-body">Organisation home</p>
+	<h1 class="govuk-heading-l">{{ organisation.name }}</h1>
+	<p class="govuk-body">Information and tools supporting public procurement.</p>
+</div>
+
+<div class="fts-card-grid">
+	<article class="fts-card">
+		<h2 class="govuk-heading-s"><a href="#" class="govuk-link">Registered organisation details</a></h2>
+		<p class="govuk-body">View or update your organisation's name, address and other basic details, or manage users and API keys.</p>
+	</article>
+	<article class="fts-card">
+		<h2 class="govuk-heading-s"><a href="#" class="govuk-link">Applications</a></h2>
+		<p class="govuk-body">Find the applications your organisation uses. Organisation administrators can also manage who can use them and their roles.</p>
+	</article>
+	<article class="fts-card">
+		<h2 class="govuk-heading-s"><a href="/v4/services" class="govuk-link">Find a grant</a></h2>
+		<p class="govuk-body">Search for government funding. You can also manage grant adverts and applications.</p>
+	</article>
+</div>
+
+<section class="govuk-!-margin-top-8" aria-labelledby="candidate-services-heading">
+	<h2 class="govuk-heading-l" id="candidate-services-heading">Services</h2>
+	<div class="fts-card-grid">
+		<article class="fts-card">
+			<h3 class="govuk-heading-s"><a href="/v4/candidates/fleet-portal" class="govuk-link">Fleet Portal</a></h3>
+			<p class="govuk-body">Find vehicle solutions for your organisation, including live lease and purchase quotes.</p>
+		</article>
+		<article class="fts-card">
+			<h3 class="govuk-heading-s"><a href="/v4/candidates/kahootz" class="govuk-link">Kahootz</a></h3>
+			<p class="govuk-body">Collaborate securely with colleagues and external stakeholders in online workspaces.</p>
+		</article>
+		<article class="fts-card">
+			<h3 class="govuk-heading-s"><a href="/v4/candidates/digital-marketplace" class="govuk-link">Digital Marketplace</a></h3>
+			<p class="govuk-body">Find and buy cloud services, digital outcomes, specialists and user research technology.</p>
+		</article>
+		<article class="fts-card">
+			<h3 class="govuk-heading-s"><a href="/v4/candidates/digital-foundation" class="govuk-link">Digital Foundation</a></h3>
+			<p class="govuk-body">Access central digital services and frameworks for public sector organisations.</p>
+		</article>
+		<article class="fts-card">
+			<h3 class="govuk-heading-s"><a href="/v4/candidates/rmi" class="govuk-link">Report Management Information (RMI)</a></h3>
+			<p class="govuk-body">Submit and manage commercial sales data and management information.</p>
+		</article>
+		<article class="fts-card">
+			<h3 class="govuk-heading-s"><a href="/v4/candidates/gca" class="govuk-link">GCA home</a></h3>
+			<p class="govuk-body">Explore Government Commercial Agency services and information.</p>
+		</article>
+	</div>
+</section>
+{% endblock %}

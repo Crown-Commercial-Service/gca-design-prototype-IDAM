@@ -1,0 +1,16 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+{% set backUrl = "/v4/registration/join-request" %}
+
+{% block pageTitle %}Your request to join {{ data.v4JoinOrganisation }} has been sent - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<h1 class="govuk-heading-l" id="content-start">Your request to join {{ data.v4JoinOrganisation }} has been sent</h1>
+		<p class="govuk-body">You&rsquo;ll receive an email about your request.</p>
+		<p class="govuk-body"><a href="/v4/my-account" class="govuk-link">Go back to my account</a></p>
+	</div>
+</div>
+{% endblock %}

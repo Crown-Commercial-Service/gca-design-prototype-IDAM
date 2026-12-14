@@ -1,0 +1,182 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set showTestBanner = true %}
+{% set fullWidthPage = true %}
+{% set navState = "full" if data.v4SignedIn else "signedOut" %}
+
+{% block pageTitle %}Find information on UK public sector procurements and contracts - {{ ftsServiceName }}{% endblock %}
+
+{% block pageStylesheets %}
+	<link href="/public/v4/fts/stylesheets/home.css" media="all" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block fullWidthContent %}
+<div class="clear"></div>
+<div class="govuk-panel govuk-panel--c govuk-!-margin-bottom-0">
+	<div class="govuk-width-container">
+		<div class="govuk-grid-row">
+			<div class="govuk-grid-column-two-thirds govuk-!-text-align-left">
+				<h1 class="govuk-heading-xl govuk-!-margin-bottom-5" id="content-start">
+					Find information on UK public sector procurements and contracts
+				</h1>
+				<p class="govuk-body-l govuk-!-margin-bottom-5">
+					{{ ftsServiceName }} is where public sector buyers publish notices about procurements opportunities and contracts.
+				</p>
+				<a href="#" id="button_search" role="button" draggable="false" class="govuk-button govuk-button--inverse govuk-button--start" data-module="govuk-button">
+					Notice Search
+					<svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false">
+						<path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"></path>
+					</svg>
+				</a>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="govuk-width-container border-bottom-blue">
+	<div class="govuk-!-padding-top-6 govuk-!-padding-bottom-6">
+		<div class="govuk-grid-row">
+			<div class="govuk-grid-column-full">
+				<h2 class="govuk-heading-l">
+					Summarised Search <strong class="govuk-tag fts-tag--grey govuk-!-margin-left-2">New</strong>
+				</h2>
+				<p class="govuk-body">These summaries consolidate all notices from a procurement in one place to give you a current picture of its status. Use Notice Search (above) to view individual published notices.</p>
+				<p class="govuk-body">Opportunities and contracts search cover procurements published from February 2025, under the Procurement Act 2023. For procurements under other legal regimes, use the Notice Search.</p>
+				<p class="govuk-body"><a href="#" class="govuk-link">Help and support for summarised search</a>.</p>
+			</div>
+		</div>
+		<div class="govuk-grid-row govuk-!-margin-top-4">
+			<div class="govuk-grid-column-one-third">
+				<p class="fts-summary-card__title">
+					<span class="fts-summary-card__icon" aria-hidden="true">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+					</span>
+					<a href="#" class="govuk-link govuk-!-font-weight-bold">Opportunities</a>
+				</p>
+				<p class="govuk-body">Upcoming pipelines and active tenders.</p>
+			</div>
+			<div class="govuk-grid-column-one-third">
+				<p class="fts-summary-card__title">
+					<span class="fts-summary-card__icon" aria-hidden="true">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+					</span>
+					<a href="#" class="govuk-link govuk-!-font-weight-bold">Contracts</a>
+				</p>
+				<p class="govuk-body">Awarded contracts, covering both active and expired agreements.</p>
+			</div>
+			<div class="govuk-grid-column-one-third">
+				<p class="fts-summary-card__title">
+					<span class="fts-summary-card__icon" aria-hidden="true">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+					</span>
+					<a href="#" class="govuk-link govuk-!-font-weight-bold">Commercial tools</a>
+				</p>
+				<p class="govuk-body">Framework agreements, dynamic markets and dynamic purchasing systems.</p>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="govuk-width-container border-bottom-blue">
+	<div class="govuk-!-padding-top-6 govuk-!-padding-bottom-6">
+		<div class="govuk-grid-row">
+			<div class="govuk-grid-column-two-thirds">
+				<h2 class="govuk-heading-l">
+					Procurement Act 2023 Data Tools <strong class="govuk-tag fts-tag--grey govuk-!-margin-left-2">New</strong>
+				</h2>
+			</div>
+		</div>
+		<div class="govuk-grid-row">
+			<div class="govuk-grid-column-one-half">
+				<p class="fts-summary-card__title">
+					<span class="fts-summary-card__icon" aria-hidden="true">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+					</span>
+					<a href="#" class="govuk-link govuk-!-font-weight-bold">Payments transparency register</a>
+				</p>
+				<p class="govuk-body">Search for payments linked to public contracts.</p>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="govuk-width-container border-bottom-blue">
+	<div class="govuk-!-padding-top-6 govuk-!-padding-bottom-6">
+		<div class="govuk-grid-row">
+			<div class="govuk-grid-column-two-thirds">
+				<h2 class="govuk-heading-l">Service Information</h2>
+			</div>
+		</div>
+		<div class="govuk-grid-row">
+			<div class="govuk-grid-column-full">
+				<div class="govuk-accordion" data-module="govuk-accordion" id="accordion-service-information">
+					<div class="govuk-accordion__section">
+						<div class="govuk-accordion__section-header">
+							<h2 class="govuk-accordion__section-heading">
+								<span class="govuk-accordion__section-button" id="accordion-heading-about">About {{ ftsServiceName }}</span>
+							</h2>
+						</div>
+						<div id="accordion-content-about" class="govuk-accordion__section-content" aria-labelledby="accordion-heading-about">
+							<p class="govuk-body">Notices about new UK procurements are published on this service. Above threshold notices cover the full life cycle of contracts, from pipeline to termination.</p>
+						</div>
+					</div>
+					<div class="govuk-accordion__section">
+						<div class="govuk-accordion__section-header">
+							<h2 class="govuk-accordion__section-heading">
+								<span class="govuk-accordion__section-button" id="accordion-heading-legislation">Public procurement legislation</span>
+							</h2>
+						</div>
+						<div id="accordion-content-legislation" class="govuk-accordion__section-content" aria-labelledby="accordion-heading-legislation">
+							<p class="govuk-body">Legislation that applies in England, Wales and Northern Ireland to new procurements from 24 February 2025 includes the <a href="https://www.legislation.gov.uk/ukpga/2023/54/contents" class="govuk-link">Procurement Act 2023</a>.</p>
+						</div>
+					</div>
+					<div class="govuk-accordion__section">
+						<div class="govuk-accordion__section-header">
+							<h2 class="govuk-accordion__section-heading">
+								<span class="govuk-accordion__section-button" id="accordion-heading-concerns">Report procurement concerns</span>
+							</h2>
+						</div>
+						<div id="accordion-content-concerns" class="govuk-accordion__section-content" aria-labelledby="accordion-heading-concerns">
+							<p class="govuk-body">Contact the service for the location of the procurement.</p>
+						</div>
+					</div>
+					<div class="govuk-accordion__section">
+						<div class="govuk-accordion__section-header">
+							<h2 class="govuk-accordion__section-heading">
+								<span class="govuk-accordion__section-button" id="accordion-heading-support">Get service support</span>
+							</h2>
+						</div>
+						<div id="accordion-content-support" class="govuk-accordion__section-content" aria-labelledby="accordion-heading-support">
+							<p class="govuk-body"><a href="#" class="govuk-link">Contact us</a> if you are experiencing problems using this service.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="govuk-width-container">
+	<div class="govuk-!-padding-top-6 govuk-!-padding-bottom-6">
+		<div class="govuk-grid-row">
+			<div class="govuk-grid-column-two-thirds">
+				<h2 class="govuk-heading-l">Sign in or register an account</h2>
+				<div class="govuk-inset-text">
+					You&rsquo;ll need a GOV.UK One Login to sign in to this service. You can create one if you do not already have one.
+				</div>
+				<p class="govuk-body">When you have an account you can:</p>
+				<ul class="govuk-list govuk-list--bullet">
+					<li>register a buyer or supplier organisation</li>
+					<li>save search criteria</li>
+					<li>sign up for notifications via email</li>
+				</ul>
+				{% if data.v4SignedIn %}
+				<p class="govuk-body"><a href="/v4/my-account" class="govuk-link">Go to my account</a></p>
+				{% else %}
+				<p class="govuk-body"><a href="/v4/registration/one-login/sign-up-start" class="govuk-link">Sign in or register an account</a></p>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}

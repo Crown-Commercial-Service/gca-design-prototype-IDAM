@@ -1,0 +1,43 @@
+{% extends "v5/layouts/main.html" %}
+
+{% set backUrl = "/v5/registration/organisation-email" %}
+
+{% set pageName = "Enter your organisation's address" %}
+
+{% block pageTopSection %}
+<a class="govuk-back-link" href="{{ backUrl }}">Back</a>
+{% endblock %}
+
+{% block pageContent %}
+		<h1 class="govuk-heading-l govuk-!-margin-bottom-2" id="content-start">Enter your organisation's address</h1>
+		<p class="govuk-body">The principal address the organisation conducts its activities. For example, a head office.</p>
+		<p class="govuk-body"><a href="/v5/registration/organisation-address-non-uk" class="govuk-link">Enter a non-UK address</a></p>
+		<form method="post" action="/v5/registration/organisation-address" novalidate>
+			<div class="govuk-form-group {% if errors.v5AddressLine1 %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v5AddressLine1">Address line 1</label>
+				{% if errors.v5AddressLine1 %}
+				<p class="govuk-error-message" id="v5AddressLine1-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v5AddressLine1.text }}</p>
+				{% endif %}
+				<input class="govuk-input {% if errors.v5AddressLine1 %}govuk-input--error{% endif %}" id="v5AddressLine1" name="v5AddressLine1" type="text" value="{{ data.v5AddressLine1 }}" autocomplete="address-line1"{% if errors.v5AddressLine1 %} aria-describedby="v5AddressLine1-error"{% endif %}>
+			</div>
+			<div class="govuk-form-group">
+				<label class="govuk-label" for="v5AddressLine2">Address line 2 (optional)</label>
+				<input class="govuk-input" id="v5AddressLine2" name="v5AddressLine2" type="text" value="{{ data.v5AddressLine2 }}" autocomplete="address-line2">
+			</div>
+			<div class="govuk-form-group {% if errors.v5AddressTown %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v5AddressTown">Town or city</label>
+				{% if errors.v5AddressTown %}
+				<p class="govuk-error-message" id="v5AddressTown-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v5AddressTown.text }}</p>
+				{% endif %}
+				<input class="govuk-input govuk-!-width-two-thirds {% if errors.v5AddressTown %}govuk-input--error{% endif %}" id="v5AddressTown" name="v5AddressTown" type="text" value="{{ data.v5AddressTown }}" autocomplete="address-level2"{% if errors.v5AddressTown %} aria-describedby="v5AddressTown-error"{% endif %}>
+			</div>
+			<div class="govuk-form-group {% if errors.v5AddressPostcode %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v5AddressPostcode">Postcode</label>
+				{% if errors.v5AddressPostcode %}
+				<p class="govuk-error-message" id="v5AddressPostcode-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v5AddressPostcode.text }}</p>
+				{% endif %}
+				<input class="govuk-input govuk-input--width-10 {% if errors.v5AddressPostcode %}govuk-input--error{% endif %}" id="v5AddressPostcode" name="v5AddressPostcode" type="text" value="{{ data.v5AddressPostcode }}" autocomplete="postal-code"{% if errors.v5AddressPostcode %} aria-describedby="v5AddressPostcode-error"{% endif %}>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Save</button>
+		</form>
+{% endblock %}

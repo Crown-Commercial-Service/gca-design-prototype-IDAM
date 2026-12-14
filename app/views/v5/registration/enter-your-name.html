@@ -1,0 +1,19 @@
+{% extends "v5/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% set pageName = "Enter your name" %}
+
+{% block pageTopSection %}
+{% if editingName %}
+<a class="govuk-back-link" href="/{{ version }}/registration/check-answers">Back</a>
+{% endif %}
+{% endblock %}
+
+{% block pageContent %}
+<h1 class="govuk-heading-l" id="content-start">Enter your name</h1>
+<form method="post" action="/{{ version }}/registration/{{ pageId }}{% if editingName %}?from=check-answers{% endif %}" novalidate>
+  {{ govukInput({ id: "firstName", name: "firstName", label: { text: "First name" }, value: data.firstName if data.firstName is defined else data.fullName, autocomplete: "given-name", errorMessage: errors.firstName }) }}
+  {{ govukInput({ id: "lastName", name: "lastName", label: { text: "Last name" }, value: data.lastName, autocomplete: "family-name", errorMessage: errors.lastName }) }}
+  {{ govukButton({ text: "Continue" }) }}
+</form>
+{% endblock %}

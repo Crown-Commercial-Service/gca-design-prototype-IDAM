@@ -1,0 +1,48 @@
+{% extends "v5/layouts/main.html" %}
+
+{% set backUrl = "/v5/registration/matches-found" %}
+
+{% set pageName = "Send a request to join " ~ data.v5JoinOrganisation ~ "?" %}
+
+{% block pageTopSection %}
+<a class="govuk-back-link" href="{{ backUrl }}">Back</a>
+{% endblock %}
+
+{% block pageContent %}
+		<form method="post" action="/v5/registration/join-request" novalidate>
+			<div class="govuk-form-group {% if errors.v5JoinConfirm %}govuk-form-group--error{% endif %}">
+				<fieldset class="govuk-fieldset" {% if errors.v5JoinConfirm %}aria-describedby="v5JoinConfirm-error"{% endif %}>
+					<legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+						<h1 class="govuk-fieldset__heading" id="content-start">Send a request to join {{ data.v5JoinOrganisation }}?</h1>
+					</legend>
+					{% if errors.v5JoinConfirm %}
+					<p class="govuk-error-message" id="v5JoinConfirm-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v5JoinConfirm.text }}</p>
+					{% endif %}
+					<div class="govuk-radios" data-module="govuk-radios">
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v5JoinConfirm" name="v5JoinConfirm" type="radio" value="yes" {% if data.v5JoinConfirm == "yes" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v5JoinConfirm">Yes</label>
+						</div>
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v5JoinConfirm-2" name="v5JoinConfirm" type="radio" value="no" {% if data.v5JoinConfirm == "no" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v5JoinConfirm-2">No</label>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+			<div class="govuk-form-group {% if errors.v5JoinUnderstand %}govuk-form-group--error{% endif %}">
+				{% if errors.v5JoinUnderstand %}
+				<p class="govuk-error-message" id="v5JoinUnderstand-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v5JoinUnderstand.text }}</p>
+				{% endif %}
+				<div class="govuk-checkboxes" data-module="govuk-checkboxes">
+					<div class="govuk-checkboxes__item">
+						<input class="govuk-checkboxes__input" id="v5JoinUnderstand" name="v5JoinUnderstand" type="checkbox" value="yes"{% if errors.v5JoinUnderstand %} aria-describedby="v5JoinUnderstand-error"{% endif %} {% if data.v5JoinUnderstand == "yes" %}checked{% endif %}>
+						<label class="govuk-label govuk-checkboxes__label" for="v5JoinUnderstand">
+							I understand my name and email address will be shared with this organisation
+						</label>
+					</div>
+				</div>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+{% endblock %}

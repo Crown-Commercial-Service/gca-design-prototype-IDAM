@@ -1,0 +1,50 @@
+{% extends "v5/layouts/main.html" %}
+
+{% set backUrl = "/v5/registration/companies-house-number" %}
+
+{% set pageName = "Is your organisation on any of these registries?" %}
+
+{% block pageTopSection %}
+<a class="govuk-back-link" href="{{ backUrl }}">Back</a>
+{% endblock %}
+
+{% block pageContent %}
+		<form method="post" action="/v5/registration/registries" novalidate>
+			<div class="govuk-form-group {% if errors.v5Registry %}govuk-form-group--error{% endif %}">
+				<fieldset class="govuk-fieldset" aria-describedby="v5Registry-hint{% if errors.v5Registry %} v5Registry-error{% endif %}">
+					<legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+						<h1 class="govuk-fieldset__heading" id="content-start">Is your organisation on any of these registries?</h1>
+					</legend>
+					<div id="v5Registry-hint" class="govuk-hint">Select one option. Then enter the registration number.</div>
+					<p class="govuk-body"><a href="/v5/registration/where-registered" class="govuk-link">Enter a non-UK registry and number</a></p>
+					{% if errors.v5Registry %}
+					<p class="govuk-error-message" id="v5Registry-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v5Registry.text }}</p>
+					{% endif %}
+					<div class="govuk-radios govuk-radios--conditional" data-module="govuk-radios">
+						{% for registry in registries %}
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v5Registry{% if not loop.first %}-{{ loop.index }}{% endif %}" name="v5Registry" type="radio" value="{{ registry }}" data-aria-controls="conditional-registry-{{ loop.index }}" {% if data.v5Registry == registry %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v5Registry{% if not loop.first %}-{{ loop.index }}{% endif %}">{{ registry }}</label>
+						</div>
+						<div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-registry-{{ loop.index }}">
+							<div class="govuk-form-group {% if errors.v5RegistryNumber and data.v5Registry == registry %}govuk-form-group--error{% endif %}">
+								<label class="govuk-label" for="v5RegistryNumber-{{ loop.index }}">Registration number</label>
+								{% if errors.v5RegistryNumber and data.v5Registry == registry %}
+								<p class="govuk-error-message" id="v5RegistryNumber-{{ loop.index }}-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v5RegistryNumber.text }}</p>
+								{% endif %}
+								<input class="govuk-input govuk-input--width-20 {% if errors.v5RegistryNumber and data.v5Registry == registry %}govuk-input--error{% endif %}" id="v5RegistryNumber-{{ loop.index }}" name="v5RegistryNumber" type="text" value="{{ data.v5RegistryNumber if data.v5Registry == registry }}" spellcheck="false"{% if errors.v5RegistryNumber and data.v5Registry == registry %} aria-describedby="v5RegistryNumber-{{ loop.index }}-error"{% endif %}>
+							</div>
+						</div>
+						{% endfor %}
+						<div class="govuk-radios__divider">or</div>
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v5Registry-none" name="v5Registry" type="radio" value="none" {% if data.v5Registry == "none" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v5Registry-none">None apply</label>
+							<div id="v5Registry-none-item-hint" class="govuk-hint govuk-radios__hint">You&rsquo;ll be assigned a public procurement organisation number (PPON)</div>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+{% endblock %}

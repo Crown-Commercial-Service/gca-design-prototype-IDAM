@@ -1,0 +1,92 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+{% set backUrl = checkAnswersBackUrl %}
+
+{% block pageTitle %}Check your answers - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<h1 class="govuk-heading-l" id="content-start">Check your answers</h1>
+		<dl class="govuk-summary-list">
+			<div class="govuk-summary-list__row">
+				<dt class="govuk-summary-list__key">Organisation identifier</dt>
+				<dd class="govuk-summary-list__value">
+					{% if data.v4IdentifierRoute == "companies-house" %}
+					Companies House number<br>{{ data.v4CompaniesHouseNumber }}
+					{% elif data.v4IdentifierRoute == "registry" %}
+					{{ data.v4Registry }}<br>{{ data.v4RegistryNumber }}
+					{% elif data.v4IdentifierRoute == "non-uk-registry" %}
+					Non-UK registry ({{ data.v4RegisteredCountry }})<br>{{ data.v4NonUkRegistryNumber }}
+					{% else %}
+					Public procurement organisation number (PPON)<br>Assigned after registration
+					{% endif %}
+				</dd>
+				<dd class="govuk-summary-list__actions">
+					<a class="govuk-link" href="/v4/registration/companies-house-number">Change<span class="govuk-visually-hidden"> organisation identifier</span></a>
+				</dd>
+			</div>
+			<div class="govuk-summary-list__row">
+				<dt class="govuk-summary-list__key">Organisation name</dt>
+				<dd class="govuk-summary-list__value">{{ data.v4OrganisationName }}</dd>
+				<dd class="govuk-summary-list__actions">
+					<a class="govuk-link" href="/v4/registration/organisation-name">Change<span class="govuk-visually-hidden"> organisation name</span></a>
+				</dd>
+			</div>
+			<div class="govuk-summary-list__row">
+				<dt class="govuk-summary-list__key">Email address</dt>
+				<dd class="govuk-summary-list__value">{{ data.v4OrganisationEmail }}</dd>
+				<dd class="govuk-summary-list__actions">
+					<a class="govuk-link" href="/v4/registration/organisation-email">Change<span class="govuk-visually-hidden"> email address</span></a>
+				</dd>
+			</div>
+			<div class="govuk-summary-list__row">
+				<dt class="govuk-summary-list__key">Registered address</dt>
+				<dd class="govuk-summary-list__value">
+					{% for line in addressLines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+				</dd>
+				<dd class="govuk-summary-list__actions">
+					<a class="govuk-link" href="/v4/registration/organisation-address">Change<span class="govuk-visually-hidden"> registered address</span></a>
+				</dd>
+			</div>
+			{% if data.v4OrgRole == "buyer" %}
+			<div class="govuk-summary-list__row">
+				<dt class="govuk-summary-list__key">Organisation type</dt>
+				<dd class="govuk-summary-list__value">{{ buyerTypeLabel }}</dd>
+				<dd class="govuk-summary-list__actions">
+					<a class="govuk-link" href="/v4/registration/buyer-type">Change<span class="govuk-visually-hidden"> organisation type</span></a>
+				</dd>
+			</div>
+			<div class="govuk-summary-list__row">
+				<dt class="govuk-summary-list__key">Devolved regulations</dt>
+				<dd class="govuk-summary-list__value">{{ "Yes" if data.v4DevolvedRegulations == "yes" else "No" }}</dd>
+				<dd class="govuk-summary-list__actions">
+					<a class="govuk-link" href="/v4/registration/devolved-regulations">Change<span class="govuk-visually-hidden"> devolved regulations</span></a>
+				</dd>
+			</div>
+			{% if data.v4DevolvedRegulations == "yes" %}
+			<div class="govuk-summary-list__row">
+				<dt class="govuk-summary-list__key">Devolved regions</dt>
+				<dd class="govuk-summary-list__value">{{ devolvedNations | join(", ") }}</dd>
+				<dd class="govuk-summary-list__actions">
+					<a class="govuk-link" href="/v4/registration/devolved-nations">Change<span class="govuk-visually-hidden"> devolved regions</span></a>
+				</dd>
+			</div>
+			{% endif %}
+			{% else %}
+			<div class="govuk-summary-list__row">
+				<dt class="govuk-summary-list__key">Describes your organisation</dt>
+				<dd class="govuk-summary-list__value">{{ supplierTypeLabels | join(", ") }}</dd>
+				<dd class="govuk-summary-list__actions">
+					<a class="govuk-link" href="/v4/registration/supplier-type">Change<span class="govuk-visually-hidden"> organisation description</span></a>
+				</dd>
+			</div>
+			{% endif %}
+		</dl>
+		<form method="post" action="/v4/registration/check-your-answers" novalidate>
+			<button class="govuk-button" data-module="govuk-button">Save</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

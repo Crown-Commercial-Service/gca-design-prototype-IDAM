@@ -1,0 +1,56 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+{% set backUrl = "/v4/registration/organisation-address" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}Which best describes your organisation? - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<form method="post" action="/v4/registration/supplier-type" novalidate>
+			<div class="govuk-form-group {% if errors.v4SupplierTypes %}govuk-form-group--error{% endif %}">
+				<fieldset class="govuk-fieldset" aria-describedby="v4SupplierTypes-hint{% if errors.v4SupplierTypes %} v4SupplierTypes-error{% endif %}">
+					<legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+						<h1 class="govuk-fieldset__heading" id="content-start">Which best describes your organisation?</h1>
+					</legend>
+					<div id="v4SupplierTypes-hint" class="govuk-hint">Select all that apply</div>
+					{% if errors.v4SupplierTypes %}
+					<p class="govuk-error-message" id="v4SupplierTypes-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4SupplierTypes.text }}</p>
+					{% endif %}
+					<div class="govuk-checkboxes" data-module="govuk-checkboxes">
+						<input type="hidden" name="v4SupplierTypes" value="_unchecked">
+						<div class="govuk-checkboxes__item">
+							<input class="govuk-checkboxes__input" id="v4SupplierTypes" name="v4SupplierTypes" type="checkbox" value="sme" aria-describedby="v4SupplierTypes-item-hint" {% if "sme" in (data.v4SupplierTypes or []) %}checked{% endif %}>
+							<label class="govuk-label govuk-checkboxes__label" for="v4SupplierTypes">Small or medium-sized enterprise (SME)</label>
+							<div id="v4SupplierTypes-item-hint" class="govuk-hint govuk-checkboxes__hint">Fewer than 250 staff and a turnover of &pound;44 million or less or a balance sheet total of &pound;38 million or less</div>
+						</div>
+						<div class="govuk-checkboxes__item">
+							<input class="govuk-checkboxes__input" id="v4SupplierTypes-2" name="v4SupplierTypes" type="checkbox" value="vcse" aria-describedby="v4SupplierTypes-2-item-hint" {% if "vcse" in (data.v4SupplierTypes or []) %}checked{% endif %}>
+							<label class="govuk-label govuk-checkboxes__label" for="v4SupplierTypes-2">Voluntary, community and social enterprise (VCSE)</label>
+							<div id="v4SupplierTypes-2-item-hint" class="govuk-hint govuk-checkboxes__hint">Non-governmental, value-driven and reinvests to further social, environmental or cultural objectives</div>
+						</div>
+						<div class="govuk-checkboxes__item">
+							<input class="govuk-checkboxes__input" id="v4SupplierTypes-3" name="v4SupplierTypes" type="checkbox" value="supported-employment" aria-describedby="v4SupplierTypes-3-item-hint" {% if "supported-employment" in (data.v4SupplierTypes or []) %}checked{% endif %}>
+							<label class="govuk-label govuk-checkboxes__label" for="v4SupplierTypes-3">Supported employment provider</label>
+							<div id="v4SupplierTypes-3-item-hint" class="govuk-hint govuk-checkboxes__hint">Providing employment, or employment related support, to disabled or disadvantaged individuals that represent at least 30% of the workforce</div>
+						</div>
+						<div class="govuk-checkboxes__item">
+							<input class="govuk-checkboxes__input" id="v4SupplierTypes-4" name="v4SupplierTypes" type="checkbox" value="public-service-mutual" aria-describedby="v4SupplierTypes-4-item-hint" {% if "public-service-mutual" in (data.v4SupplierTypes or []) %}checked{% endif %}>
+							<label class="govuk-label govuk-checkboxes__label" for="v4SupplierTypes-4">Public service mutual</label>
+							<div id="v4SupplierTypes-4-item-hint" class="govuk-hint govuk-checkboxes__hint">Had previously left the public sector, but continuing to deliver public services</div>
+						</div>
+						<div class="govuk-checkboxes__divider">or</div>
+						<div class="govuk-checkboxes__item">
+							<input class="govuk-checkboxes__input" id="v4SupplierTypes-none" name="v4SupplierTypes" type="checkbox" value="none" {% if "none" in (data.v4SupplierTypes or []) %}checked{% endif %}>
+							<label class="govuk-label govuk-checkboxes__label" for="v4SupplierTypes-none">None apply</label>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

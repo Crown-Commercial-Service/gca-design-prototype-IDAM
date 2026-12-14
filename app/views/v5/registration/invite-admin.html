@@ -1,0 +1,42 @@
+{% extends "v5/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% set pageName = "Invite an organisation administrator" %}
+
+{% set inviteAdminEmailInput %}
+  {{ govukInput({
+    id: "inviteAdminEmail",
+    classes: "govuk-input--width-20",
+    name: "inviteAdminEmail",
+    type: "email",
+    autocomplete: "email",
+    spellcheck: false,
+    label: { text: "Email address" },
+    hint: { text: "Do not enter a personal email or shared team inbox." },
+    value: data.inviteAdminEmail,
+    errorMessage: errors.inviteAdminEmail
+  }) }}
+{% endset %}
+
+{% block pageTopSection %}
+<a class="govuk-back-link" href="/v5/registration/organisation-admin">Back</a>
+{% endblock %}
+
+{% block pageContent %}
+<form method="post" action="/{{ version }}/registration/{{ pageId }}" novalidate>
+  {{ govukRadios({
+    idPrefix: "inviteAdmin",
+    name: "inviteAdmin",
+    errorMessage: errors.inviteAdmin,
+    fieldset: { legend: { text: "Do you want to nominate someone to be administrator?", classes: "govuk-fieldset__legend--l", isPageHeading: true } },
+    hint: { text: "If you know who should manage GCA access for " ~ organisationDisplay.name ~ ", we can email them an invitation to register your organisation." },
+    items: [
+      { id: "inviteAdmin", value: "yes", text: "Yes, I do want to nominate someone", conditional: { html: inviteAdminEmailInput } },
+      { value: "no", text: "No, I do not want to nominate someone" }
+    ],
+    value: data.inviteAdmin
+  }) }}
+  {{ govukButton({ text: "Continue" }) }}
+</form>
+{% endblock %}

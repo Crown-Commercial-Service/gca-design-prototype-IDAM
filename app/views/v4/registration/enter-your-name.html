@@ -1,0 +1,33 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}Enter your name - {{ ftsServiceName }}{% endblock %}
+
+{% block beforeContent %}{% endblock %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<h1 class="govuk-heading-l" id="content-start">Enter your name</h1>
+		<form method="post" action="/v4/registration/enter-your-name" novalidate>
+			<div class="govuk-form-group {% if errors.v4FirstName %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v4FirstName">First name</label>
+				{% if errors.v4FirstName %}
+				<p class="govuk-error-message" id="v4FirstName-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4FirstName.text }}</p>
+				{% endif %}
+				<input class="govuk-input {% if errors.v4FirstName %}govuk-input--error{% endif %}" id="v4FirstName" name="v4FirstName" type="text" value="{{ data.v4FirstName }}" autocomplete="given-name"{% if errors.v4FirstName %} aria-describedby="v4FirstName-error"{% endif %}>
+			</div>
+			<div class="govuk-form-group {% if errors.v4LastName %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v4LastName">Last name</label>
+				{% if errors.v4LastName %}
+				<p class="govuk-error-message" id="v4LastName-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4LastName.text }}</p>
+				{% endif %}
+				<input class="govuk-input {% if errors.v4LastName %}govuk-input--error{% endif %}" id="v4LastName" name="v4LastName" type="text" value="{{ data.v4LastName }}" autocomplete="family-name"{% if errors.v4LastName %} aria-describedby="v4LastName-error"{% endif %}>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

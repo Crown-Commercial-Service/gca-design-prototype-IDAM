@@ -1,0 +1,63 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+{% set backUrl = "/v4/registration/companies-house-number" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}Is your organisation on any of these registries? - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<form method="post" action="/v4/registration/registries" novalidate>
+			<div class="govuk-form-group {% if errors.v4Registry %}govuk-form-group--error{% endif %}">
+				<fieldset class="govuk-fieldset" aria-describedby="v4Registry-hint{% if errors.v4Registry %} v4Registry-error{% endif %}">
+					<legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+						<h1 class="govuk-fieldset__heading" id="content-start">Is your organisation on any of these registries?</h1>
+					</legend>
+					<div id="v4Registry-hint" class="govuk-hint">Select one option. Then enter the registration number.</div>
+					<p class="govuk-body"><a href="/v4/registration/where-registered" class="govuk-link">Enter a non-UK registry and number</a></p>
+					{% if errors.v4Registry %}
+					<p class="govuk-error-message" id="v4Registry-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4Registry.text }}</p>
+					{% endif %}
+					<div class="govuk-radios govuk-radios--conditional" data-module="govuk-radios">
+						{% set registries = [
+							"Charity Commission (England and Wales)",
+							"Scottish Charity Register",
+							"Charity Commission for Northern Ireland",
+							"Mutuals Public Register",
+							"Guernsey Registry",
+							"Jersey Financial Services Commission Registry",
+							"Isle of Man Companies Registry",
+							"NHS Organisation Data Service",
+							"UK Register of Learning Providers (UKPRN number)"
+						] %}
+						{% for registry in registries %}
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v4Registry{% if not loop.first %}-{{ loop.index }}{% endif %}" name="v4Registry" type="radio" value="{{ registry }}" data-aria-controls="conditional-registry-{{ loop.index }}" {% if data.v4Registry == registry %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v4Registry{% if not loop.first %}-{{ loop.index }}{% endif %}">{{ registry }}</label>
+						</div>
+						<div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-registry-{{ loop.index }}">
+							<div class="govuk-form-group {% if errors.v4RegistryNumber and data.v4Registry == registry %}govuk-form-group--error{% endif %}">
+								<label class="govuk-label" for="v4RegistryNumber-{{ loop.index }}">Registration number</label>
+								{% if errors.v4RegistryNumber and data.v4Registry == registry %}
+								<p class="govuk-error-message" id="v4RegistryNumber-{{ loop.index }}-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4RegistryNumber.text }}</p>
+								{% endif %}
+								<input class="govuk-input govuk-input--width-20 {% if errors.v4RegistryNumber and data.v4Registry == registry %}govuk-input--error{% endif %}" id="v4RegistryNumber-{{ loop.index }}" name="v4RegistryNumber" type="text" value="{{ data.v4RegistryNumber if data.v4Registry == registry }}" spellcheck="false"{% if errors.v4RegistryNumber and data.v4Registry == registry %} aria-describedby="v4RegistryNumber-{{ loop.index }}-error"{% endif %}>
+							</div>
+						</div>
+						{% endfor %}
+						<div class="govuk-radios__divider">or</div>
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v4Registry-none" name="v4Registry" type="radio" value="none" {% if data.v4Registry == "none" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v4Registry-none">None apply</label>
+							<div id="v4Registry-none-item-hint" class="govuk-hint govuk-radios__hint">You&rsquo;ll be assigned a public procurement organisation number (PPON)</div>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

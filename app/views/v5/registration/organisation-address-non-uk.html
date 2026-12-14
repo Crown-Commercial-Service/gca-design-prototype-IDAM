@@ -1,0 +1,52 @@
+{% extends "v5/layouts/main.html" %}
+
+{% set backUrl = "/v5/registration/organisation-address" %}
+
+{% set pageName = "Enter your organisation's registered non-UK address" %}
+
+{% block pageTopSection %}
+<a class="govuk-back-link" href="{{ backUrl }}">Back</a>
+{% endblock %}
+
+{% block pageContent %}
+		<h1 class="govuk-heading-l govuk-!-margin-bottom-2" id="content-start">Enter your organisation's registered non-UK address</h1>
+		<p class="govuk-body">The address recorded on public records or within the public domain</p>
+		<form method="post" action="/v5/registration/organisation-address-non-uk" novalidate>
+			<div class="govuk-form-group {% if errors.v5IntAddressLine1 %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v5IntAddressLine1">Address line 1</label>
+				{% if errors.v5IntAddressLine1 %}
+				<p class="govuk-error-message" id="v5IntAddressLine1-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v5IntAddressLine1.text }}</p>
+				{% endif %}
+				<input class="govuk-input {% if errors.v5IntAddressLine1 %}govuk-input--error{% endif %}" id="v5IntAddressLine1" name="v5IntAddressLine1" type="text" value="{{ data.v5IntAddressLine1 }}" autocomplete="address-line1"{% if errors.v5IntAddressLine1 %} aria-describedby="v5IntAddressLine1-error"{% endif %}>
+			</div>
+			<div class="govuk-form-group {% if errors.v5IntAddressTown %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v5IntAddressTown">Town or city</label>
+				{% if errors.v5IntAddressTown %}
+				<p class="govuk-error-message" id="v5IntAddressTown-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v5IntAddressTown.text }}</p>
+				{% endif %}
+				<input class="govuk-input govuk-!-width-two-thirds {% if errors.v5IntAddressTown %}govuk-input--error{% endif %}" id="v5IntAddressTown" name="v5IntAddressTown" type="text" value="{{ data.v5IntAddressTown }}" autocomplete="address-level2"{% if errors.v5IntAddressTown %} aria-describedby="v5IntAddressTown-error"{% endif %}>
+			</div>
+			<div class="govuk-form-group {% if errors.v5IntAddressPostcode %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v5IntAddressPostcode">Postal or ZIP Code</label>
+				{% if errors.v5IntAddressPostcode %}
+				<p class="govuk-error-message" id="v5IntAddressPostcode-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v5IntAddressPostcode.text }}</p>
+				{% endif %}
+				<input class="govuk-input govuk-input--width-10 {% if errors.v5IntAddressPostcode %}govuk-input--error{% endif %}" id="v5IntAddressPostcode" name="v5IntAddressPostcode" type="text" value="{{ data.v5IntAddressPostcode }}" autocomplete="postal-code"{% if errors.v5IntAddressPostcode %} aria-describedby="v5IntAddressPostcode-error"{% endif %}>
+			</div>
+			<div class="govuk-form-group {% if errors.v5IntAddressCountry %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v5IntAddressCountry">Country</label>
+				{% if errors.v5IntAddressCountry %}
+				<p class="govuk-error-message" id="v5IntAddressCountry-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v5IntAddressCountry.text }}</p>
+				{% endif %}
+				<select class="govuk-select {% if errors.v5IntAddressCountry %}govuk-select--error{% endif %}" id="v5IntAddressCountry" name="v5IntAddressCountry"{% if errors.v5IntAddressCountry %} aria-describedby="v5IntAddressCountry-error"{% endif %}>
+					<option value="" {% if not data.v5IntAddressCountry %}selected{% endif %}>Select country</option>
+					{% for country in countryItems %}
+					{% if country.value %}
+					<option value="{{ country.value }}" {% if data.v5IntAddressCountry == country.value %}selected{% endif %}>{{ country.text }}</option>
+					{% endif %}
+					{% endfor %}
+				</select>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Save</button>
+		</form>
+{% endblock %}

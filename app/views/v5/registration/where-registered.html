@@ -1,0 +1,30 @@
+{% extends "v5/layouts/main.html" %}
+
+{% set backUrl = "/v5/registration/registries" %}
+
+{% set pageName = "Select where your organisation is registered" %}
+
+{% block pageTopSection %}
+<a class="govuk-back-link" href="{{ backUrl }}">Back</a>
+{% endblock %}
+
+{% block pageContent %}
+		<h1 class="govuk-heading-l" id="content-start">Select where your organisation is registered</h1>
+		<form method="post" action="/v5/registration/where-registered" novalidate>
+			<div class="govuk-form-group {% if errors.v5RegisteredCountry %}govuk-form-group--error{% endif %}">
+				{% if errors.v5RegisteredCountry %}
+				<p class="govuk-error-message" id="v5RegisteredCountry-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v5RegisteredCountry.text }}</p>
+				{% endif %}
+				<label class="govuk-label govuk-visually-hidden" for="v5RegisteredCountry">Country or region where your organisation is registered</label>
+				<select class="govuk-select {% if errors.v5RegisteredCountry %}govuk-select--error{% endif %}" id="v5RegisteredCountry" name="v5RegisteredCountry"{% if errors.v5RegisteredCountry %} aria-describedby="v5RegisteredCountry-error"{% endif %}>
+					<option value="" {% if not data.v5RegisteredCountry %}selected{% endif %}>Select an option</option>
+					{% for country in countryItems %}
+					{% if country.value %}
+					<option value="{{ country.value }}" {% if data.v5RegisteredCountry == country.value %}selected{% endif %}>{{ country.text }}</option>
+					{% endif %}
+					{% endfor %}
+				</select>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+{% endblock %}

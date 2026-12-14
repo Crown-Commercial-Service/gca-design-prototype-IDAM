@@ -1,0 +1,38 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+{% set backUrl = "/v4/registration/buyer-type" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}Do devolved nation regulations apply to your organisation? - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<form method="post" action="/v4/registration/devolved-regulations" novalidate>
+			<div class="govuk-form-group {% if errors.v4DevolvedRegulations %}govuk-form-group--error{% endif %}">
+				<fieldset class="govuk-fieldset" aria-describedby="v4DevolvedRegulations-hint{% if errors.v4DevolvedRegulations %} v4DevolvedRegulations-error{% endif %}">
+					<legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+						<h1 class="govuk-fieldset__heading" id="content-start">Do devolved nation regulations apply to your organisation?</h1>
+					</legend>
+					<div id="v4DevolvedRegulations-hint" class="govuk-hint">A contracting authority operating in a devolved nation may be subject to devolved regulations. For example, Northern Ireland, Scotland or Wales.</div>
+					{% if errors.v4DevolvedRegulations %}
+					<p class="govuk-error-message" id="v4DevolvedRegulations-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4DevolvedRegulations.text }}</p>
+					{% endif %}
+					<div class="govuk-radios" data-module="govuk-radios">
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v4DevolvedRegulations" name="v4DevolvedRegulations" type="radio" value="yes" {% if data.v4DevolvedRegulations == "yes" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v4DevolvedRegulations">Yes</label>
+						</div>
+						<div class="govuk-radios__item">
+							<input class="govuk-radios__input" id="v4DevolvedRegulations-2" name="v4DevolvedRegulations" type="radio" value="no" {% if data.v4DevolvedRegulations == "no" %}checked{% endif %}>
+							<label class="govuk-label govuk-radios__label" for="v4DevolvedRegulations-2">No</label>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

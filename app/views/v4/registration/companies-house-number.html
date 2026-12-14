@@ -1,0 +1,58 @@
+{% extends "v4/layouts/fts.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% set navState = "registration" %}
+{% set backUrl = "/v4/registration/organisation-type" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}Does your organisation have a Companies House number? - {{ ftsServiceName }}{% endblock %}
+
+{% set companiesHouseNumberInput %}
+	{{ govukInput({
+		id: "v4CompaniesHouseNumber",
+		classes: "govuk-input--width-10",
+		name: "v4CompaniesHouseNumber",
+		label: { text: "Companies House number" },
+		value: data.v4CompaniesHouseNumber,
+		errorMessage: errors.v4CompaniesHouseNumber
+	}) }}
+{% endset %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+{% if serviceError %}
+{{ govukNotificationBanner({
+	titleText: "There is a problem with the service",
+	text: serviceError
+}) }}
+{% endif %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<form method="post" action="/v4/registration/companies-house-number" novalidate>
+			{{ govukRadios({
+				idPrefix: "v4HasCompaniesHouseNumber",
+				name: "v4HasCompaniesHouseNumber",
+				errorMessage: errors.v4HasCompaniesHouseNumber,
+				fieldset: {
+					legend: {
+						text: "Does your organisation have a Companies House number?",
+						classes: "govuk-fieldset__legend--l",
+						isPageHeading: true
+					}
+				},
+				hint: {
+					html: 'You can <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/" target="_blank" rel="noreferrer noopener">find your company number on Companies House (opens in a new tab)</a>. It is made up of 8 letters or numbers. For example, 12345678, SC123456 or SL12345A.'
+				},
+				items: [
+					{ value: "yes", text: "Yes", conditional: { html: companiesHouseNumberInput } },
+					{ value: "no", text: "No" }
+				],
+				value: data.v4HasCompaniesHouseNumber
+			}) }}
+			{{ govukButton({ text: "Continue" }) }}
+		</form>
+	</div>
+</div>
+{% endblock %}

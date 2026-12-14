@@ -1,0 +1,31 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set showTestBanner = true %}
+{% set navState = "full" %}
+{% set activeNav = "my-notices" %}
+
+{% block pageTitle %}My notices - {{ ftsServiceName }}{% endblock %}
+
+{% block beforeContent %}
+<div class="govuk-breadcrumbs">
+	<ol class="govuk-breadcrumbs__list">
+		<li class="govuk-breadcrumbs__list-item">
+			<a class="govuk-breadcrumbs__link" href="/v4">Home</a>
+		</li>
+		<li class="govuk-breadcrumbs__list-item" aria-current="page">My notices</li>
+	</ol>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<h1 class="govuk-heading-l" id="content-start">My notices</h1>
+
+		<h2 class="govuk-heading-m">Manage my settings</h2>
+		<p class="govuk-body"><a href="#" class="govuk-link">Email preferences</a></p>
+		<p class="govuk-body"><a href="#" class="govuk-link">Saved searches</a></p>
+		<p class="govuk-body"><a href="#" class="govuk-link">Watched notices</a></p>
+	</div>
+</div>
+{% endblock %}

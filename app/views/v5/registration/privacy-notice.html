@@ -1,0 +1,24 @@
+{% extends "v5/layouts/main.html" %}
+{% set pageName = "Agree to the privacy notice" %}
+
+{% block pageContent %}
+<h1 class="govuk-heading-l" id="content-start">Agree to the privacy notice</h1>
+<p class="govuk-body">The privacy notice explains how we process your data, how we use it and who it&rsquo;s shared with.</p>
+<p class="govuk-body">Before you continue, you must read and agree to the <a href="#" target="_blank" class="govuk-link">privacy notice (opens in new tab)</a>.</p>
+<form method="post" action="/v5/registration/privacy-notice" novalidate>
+	<div class="govuk-form-group {% if errors.v5PrivacyAgreed %}govuk-form-group--error{% endif %}">
+		{% if errors.v5PrivacyAgreed %}
+		<p class="govuk-error-message" id="v5PrivacyAgreed-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v5PrivacyAgreed.text }}</p>
+		{% endif %}
+		<div class="govuk-checkboxes" data-module="govuk-checkboxes">
+			<div class="govuk-checkboxes__item">
+				<input class="govuk-checkboxes__input" id="v5PrivacyAgreed" name="v5PrivacyAgreed" type="checkbox" value="yes"{% if errors.v5PrivacyAgreed %} aria-describedby="v5PrivacyAgreed-error"{% endif %} {% if data.v5PrivacyAgreed == "yes" %}checked{% endif %}>
+				<label class="govuk-label govuk-checkboxes__label" for="v5PrivacyAgreed">
+					I have read and agree to the privacy notice
+				</label>
+			</div>
+		</div>
+	</div>
+	<button class="govuk-button" data-module="govuk-button">Continue</button>
+</form>
+{% endblock %}

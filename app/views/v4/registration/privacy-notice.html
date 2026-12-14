@@ -1,0 +1,34 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}Agree to the privacy notice - {{ ftsServiceName }}{% endblock %}
+
+{% block beforeContent %}{% endblock %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<h1 class="govuk-heading-l" id="content-start">Agree to the privacy notice</h1>
+		<p class="govuk-body">The privacy notice explains how we process your data, how we use it and who it&rsquo;s shared with.</p>
+		<p class="govuk-body">Before you continue, you must read and agree to the <a href="#" target="_blank" class="govuk-link">privacy notice (opens in new tab)</a>.</p>
+		<form method="post" action="/v4/registration/privacy-notice" novalidate>
+			<div class="govuk-form-group {% if errors.v4PrivacyAgreed %}govuk-form-group--error{% endif %}">
+				{% if errors.v4PrivacyAgreed %}
+				<p class="govuk-error-message" id="v4PrivacyAgreed-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4PrivacyAgreed.text }}</p>
+				{% endif %}
+				<div class="govuk-checkboxes" data-module="govuk-checkboxes">
+					<div class="govuk-checkboxes__item">
+						<input class="govuk-checkboxes__input" id="v4PrivacyAgreed" name="v4PrivacyAgreed" type="checkbox" value="yes"{% if errors.v4PrivacyAgreed %} aria-describedby="v4PrivacyAgreed-error"{% endif %} {% if data.v4PrivacyAgreed == "yes" %}checked{% endif %}>
+						<label class="govuk-label govuk-checkboxes__label" for="v4PrivacyAgreed">
+							I have read and agree to the privacy notice
+						</label>
+					</div>
+				</div>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Continue</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

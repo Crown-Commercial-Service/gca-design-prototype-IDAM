@@ -1,0 +1,54 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+{% set backUrl = "/v4/registration/organisation-address" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}Enter your organisation's registered non-UK address - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<h1 class="govuk-heading-l govuk-!-margin-bottom-2" id="content-start">Enter your organisation's registered non-UK address</h1>
+		<p class="govuk-body">The address recorded on public records or within the public domain</p>
+		<form method="post" action="/v4/registration/organisation-address-non-uk" novalidate>
+			<div class="govuk-form-group {% if errors.v4IntAddressLine1 %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v4IntAddressLine1">Address line 1</label>
+				{% if errors.v4IntAddressLine1 %}
+				<p class="govuk-error-message" id="v4IntAddressLine1-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4IntAddressLine1.text }}</p>
+				{% endif %}
+				<input class="govuk-input {% if errors.v4IntAddressLine1 %}govuk-input--error{% endif %}" id="v4IntAddressLine1" name="v4IntAddressLine1" type="text" value="{{ data.v4IntAddressLine1 }}" autocomplete="address-line1"{% if errors.v4IntAddressLine1 %} aria-describedby="v4IntAddressLine1-error"{% endif %}>
+			</div>
+			<div class="govuk-form-group {% if errors.v4IntAddressTown %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v4IntAddressTown">Town or city</label>
+				{% if errors.v4IntAddressTown %}
+				<p class="govuk-error-message" id="v4IntAddressTown-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4IntAddressTown.text }}</p>
+				{% endif %}
+				<input class="govuk-input govuk-!-width-two-thirds {% if errors.v4IntAddressTown %}govuk-input--error{% endif %}" id="v4IntAddressTown" name="v4IntAddressTown" type="text" value="{{ data.v4IntAddressTown }}" autocomplete="address-level2"{% if errors.v4IntAddressTown %} aria-describedby="v4IntAddressTown-error"{% endif %}>
+			</div>
+			<div class="govuk-form-group {% if errors.v4IntAddressPostcode %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v4IntAddressPostcode">Postal or ZIP Code</label>
+				{% if errors.v4IntAddressPostcode %}
+				<p class="govuk-error-message" id="v4IntAddressPostcode-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4IntAddressPostcode.text }}</p>
+				{% endif %}
+				<input class="govuk-input govuk-input--width-10 {% if errors.v4IntAddressPostcode %}govuk-input--error{% endif %}" id="v4IntAddressPostcode" name="v4IntAddressPostcode" type="text" value="{{ data.v4IntAddressPostcode }}" autocomplete="postal-code"{% if errors.v4IntAddressPostcode %} aria-describedby="v4IntAddressPostcode-error"{% endif %}>
+			</div>
+			<div class="govuk-form-group {% if errors.v4IntAddressCountry %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v4IntAddressCountry">Country</label>
+				{% if errors.v4IntAddressCountry %}
+				<p class="govuk-error-message" id="v4IntAddressCountry-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4IntAddressCountry.text }}</p>
+				{% endif %}
+				<select class="govuk-select {% if errors.v4IntAddressCountry %}govuk-select--error{% endif %}" id="v4IntAddressCountry" name="v4IntAddressCountry"{% if errors.v4IntAddressCountry %} aria-describedby="v4IntAddressCountry-error"{% endif %}>
+					<option value="" {% if not data.v4IntAddressCountry %}selected{% endif %}>Select country</option>
+					{% for country in countryItems %}
+					{% if country.value %}
+					<option value="{{ country.value }}" {% if data.v4IntAddressCountry == country.value %}selected{% endif %}>{{ country.text }}</option>
+					{% endif %}
+					{% endfor %}
+				</select>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Save</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

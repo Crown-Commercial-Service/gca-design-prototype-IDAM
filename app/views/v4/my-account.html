@@ -1,0 +1,92 @@
+{% extends "v4/layouts/fts.html" %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+{% set navState = "registration" if not data.v4Organisations.length else "full" %}
+{% set activeNav = "my-account" %}
+
+{% block pageTitle %}My account - {{ ftsServiceName }}{% endblock %}
+
+{% block beforeContent %}{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		{% if candidateService %}
+{% set notificationContent %}
+	<p class="govuk-notification-banner__heading">The way you log in to {{ candidateService.name }} has changed.</p>
+	<p class="govuk-body">All GCA services now use Find a Tender accounts to log in. You'll need to register your organisation with Find a Tender first before accessing {{ candidateService.name }}.</p>
+{% endset %}
+{{ govukNotificationBanner({
+	html: notificationContent
+}) }}
+{% endif %}
+		<h1 class="govuk-heading-l" id="content-start">My account</h1>
+
+		<h2 class="govuk-heading-m">Sign in details</h2>
+		<dl class="govuk-summary-list">
+			<div class="govuk-summary-list__row">
+				<dt class="govuk-summary-list__key">Email address</dt>
+				<dd class="govuk-summary-list__value">{{ data.v4Email or "test@example.com" }}</dd>
+			</div>
+		</dl>
+		<p class="govuk-body">You can <a href="#" class="govuk-link">change your sign in details in your GOV.UK One Login</a>.</p>
+
+		<h2 class="govuk-heading-m govuk-!-margin-top-9">My organisations</h2>
+
+		{% if data.v4Organisations.length %}
+		<table class="govuk-table">
+			<thead class="govuk-table__head">
+				<tr class="govuk-table__row">
+					<th scope="col" class="govuk-table__header">Organisation name</th>
+					<th scope="col" class="govuk-table__header">Action</th>
+				</tr>
+			</thead>
+			<tbody class="govuk-table__body">
+				{% for org in data.v4Organisations %}
+				<tr class="govuk-table__row">
+					<td class="govuk-table__cell">
+						{{ org.name }}
+						{% if org.status == "pending" %}
+						<strong class="govuk-tag govuk-tag--grey">Pending approval</strong>
+						{% endif %}
+					</td>
+					<td class="govuk-table__cell">
+						{% if org.status == "pending" %}
+						<a href="#" class="govuk-link">View</a>
+						{% else %}
+						<a href="/v4/organisation-home?org={{ loop.index0 }}" class="govuk-link">View</a>
+						{% endif %}
+					</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+		<a href="/v4/registration/organisation-type" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">Add an organisation</a>
+		{% else %}
+		<p class="govuk-body">Register an organisation if you are:</p>
+		<ul class="govuk-list govuk-list--bullet">
+			<li>a contracting authority who publishes notices to buy goods, works, services or utilities</li>
+			<li>an organisation or sole trader who searches for tenders and submits bids to supply goods, works, services or utilities</li>
+		</ul>
+		<a href="/v4/registration/organisation-type" role="button" draggable="false" class="govuk-button" data-module="govuk-button">Register an organisation</a>
+
+		<h3 class="govuk-heading-s">After you've registered</h3>
+		<p class="govuk-body">If you need to you can:</p>
+		<ul class="govuk-list govuk-list--bullet">
+			<li>register as the other role, if you are both a buyer and supplier</li>
+			<li>add more organisations</li>
+		</ul>
+		{% endif %}
+
+		<details class="govuk-details govuk-!-margin-top-6" data-module="govuk-details">
+			<summary class="govuk-details__summary">
+				<span class="govuk-details__summary-text">How to create a consortium for joint bids</span>
+			</summary>
+			<div class="govuk-details__text">
+				A consortium is a group of organisations who bid together for a contract. One organisation registers the consortium and becomes its lead. The lead organisation then invites the other members to join.
+			</div>
+		</details>
+	</div>
+</div>
+{% endblock %}

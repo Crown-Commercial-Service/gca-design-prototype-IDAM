@@ -1,0 +1,45 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "registration" %}
+{% set backUrl = "/v4/registration/organisation-email" %}
+
+{% block pageTitle %}{% if errorList.length %}Error: {% endif %}Enter your organisation's address - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+{% include "v4/includes/error-summary.html" %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<h1 class="govuk-heading-l govuk-!-margin-bottom-2" id="content-start">Enter your organisation's address</h1>
+		<p class="govuk-body">The principal address the organisation conducts its activities. For example, a head office.</p>
+		<p class="govuk-body"><a href="/v4/registration/organisation-address-non-uk" class="govuk-link">Enter a non-UK address</a></p>
+		<form method="post" action="/v4/registration/organisation-address" novalidate>
+			<div class="govuk-form-group {% if errors.v4AddressLine1 %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v4AddressLine1">Address line 1</label>
+				{% if errors.v4AddressLine1 %}
+				<p class="govuk-error-message" id="v4AddressLine1-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4AddressLine1.text }}</p>
+				{% endif %}
+				<input class="govuk-input {% if errors.v4AddressLine1 %}govuk-input--error{% endif %}" id="v4AddressLine1" name="v4AddressLine1" type="text" value="{{ data.v4AddressLine1 }}" autocomplete="address-line1"{% if errors.v4AddressLine1 %} aria-describedby="v4AddressLine1-error"{% endif %}>
+			</div>
+			<div class="govuk-form-group">
+				<label class="govuk-label" for="v4AddressLine2">Address line 2 (optional)</label>
+				<input class="govuk-input" id="v4AddressLine2" name="v4AddressLine2" type="text" value="{{ data.v4AddressLine2 }}" autocomplete="address-line2">
+			</div>
+			<div class="govuk-form-group {% if errors.v4AddressTown %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v4AddressTown">Town or city</label>
+				{% if errors.v4AddressTown %}
+				<p class="govuk-error-message" id="v4AddressTown-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4AddressTown.text }}</p>
+				{% endif %}
+				<input class="govuk-input govuk-!-width-two-thirds {% if errors.v4AddressTown %}govuk-input--error{% endif %}" id="v4AddressTown" name="v4AddressTown" type="text" value="{{ data.v4AddressTown }}" autocomplete="address-level2"{% if errors.v4AddressTown %} aria-describedby="v4AddressTown-error"{% endif %}>
+			</div>
+			<div class="govuk-form-group {% if errors.v4AddressPostcode %}govuk-form-group--error{% endif %}">
+				<label class="govuk-label" for="v4AddressPostcode">Postcode</label>
+				{% if errors.v4AddressPostcode %}
+				<p class="govuk-error-message" id="v4AddressPostcode-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4AddressPostcode.text }}</p>
+				{% endif %}
+				<input class="govuk-input govuk-input--width-10 {% if errors.v4AddressPostcode %}govuk-input--error{% endif %}" id="v4AddressPostcode" name="v4AddressPostcode" type="text" value="{{ data.v4AddressPostcode }}" autocomplete="postal-code"{% if errors.v4AddressPostcode %} aria-describedby="v4AddressPostcode-error"{% endif %}>
+			</div>
+			<button class="govuk-button" data-module="govuk-button">Save</button>
+		</form>
+	</div>
+</div>
+{% endblock %}

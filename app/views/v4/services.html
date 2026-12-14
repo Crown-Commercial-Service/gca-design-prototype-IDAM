@@ -1,0 +1,23 @@
+{% extends "v4/layouts/fts.html" %}
+
+{% set navState = "full" %}
+{% set backUrl = "/v4/organisation-home" %}
+
+{% block pageTitle %}Services - {{ ftsServiceName }}{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+	<div class="govuk-grid-column-two-thirds">
+		<h1 class="govuk-heading-l" id="content-start">External services</h1>
+		<p class="govuk-body">These services are provided outside of {{ ftsServiceName }}. You will stay signed in when you continue to them.</p>
+		<ul class="govuk-list">
+			<li class="govuk-!-margin-bottom-3"><a href="/v4/candidates/gca" class="govuk-link govuk-!-font-weight-bold">GCA home</a></li>
+			<li class="govuk-!-margin-bottom-3"><a href="/v4/candidates/fleet-portal" class="govuk-link govuk-!-font-weight-bold">Fleet Portal</a></li>
+			<li class="govuk-!-margin-bottom-3"><a href="/v4/candidates/kahootz" class="govuk-link govuk-!-font-weight-bold">Kahootz</a></li>
+			<li class="govuk-!-margin-bottom-3"><a href="/v4/candidates/digital-marketplace" class="govuk-link govuk-!-font-weight-bold">Digital Marketplace</a></li>
+			<li class="govuk-!-margin-bottom-3"><a href="/v4/candidates/digital-foundation" class="govuk-link govuk-!-font-weight-bold">Digital Foundation</a></li>
+			<li class="govuk-!-margin-bottom-3"><a href="/v4/candidates/rmi" class="govuk-link govuk-!-font-weight-bold">Report Management Information (RMI)</a></li>
+		</ul>
+	</div>
+</div>
+{% endblock %}

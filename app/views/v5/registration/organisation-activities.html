@@ -1,0 +1,27 @@
+{% extends "v5/layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% set pageName = "What are you registering your organisation as?" %}
+
+{% block pageTopSection %}
+<a class="govuk-back-link" href="/v5/registration/organisation-admin">Back</a>
+{% endblock %}
+
+{% block pageContent %}
+<form method="post" action="/{{ version }}/registration/{{ pageId }}" novalidate>
+  {{ govukRadios({
+    idPrefix: "organisationActivities",
+    name: "organisationActivities",
+    errorMessage: errors.organisationActivities,
+    fieldset: { legend: { text: pageName, classes: "govuk-fieldset__legend--l", isPageHeading: true } },
+    items: [
+      { value: "buyer", text: "As a buyer", hint: { text: "An organisation that buys goods, works or services, or publishes tender notices." } },
+      { value: "supplier", text: "As a supplier", hint: { text: "A business, charity or sole trader that searches for tenders and bids to supply goods, works or services." } },
+      { divider: "or" },
+      { value: "both", text: "As both a buyer and supplier", hint: { text: "An organisation that both buys and supplies goods, works or services." } }
+    ],
+    value: data.organisationActivities
+  }) }}
+  {{ govukButton({ text: "Continue" }) }}
+</form>
+{% endblock %}
