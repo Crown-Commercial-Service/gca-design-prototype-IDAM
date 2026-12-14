@@ -1262,6 +1262,7 @@ module.exports = router => {
 		renderPage(req, res, 'v5/registration/account-created', 'account-created')
 	})
 	router.get('/v5/organisation-home', (req, res) => renderPage(req, res, 'v5/organisation-home', 'organisation-home'))
+	router.get('/v5/find-a-grant', (req, res) => renderPage(req, res, 'v5/find-a-grant', 'find-a-grant'))
 	router.get('/v5/edit-organisation-details', (req, res) => renderPage(req, res, 'v5/edit-organisation-details', 'edit-organisation-details'))
 	router.post('/v5/edit-organisation-details', (req, res) => {
 		const data = req.session.data

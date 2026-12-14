@@ -648,4 +648,5 @@ module.exports = router => {
 	})
 
 	router.get('/v4/services', (req, res) => renderPage(req, res, 'v4/services', 'services'))
+	router.get('/v4/find-a-grant', (req, res) => renderPage(req, res, 'v4/find-a-grant', 'find-a-grant'))
 }

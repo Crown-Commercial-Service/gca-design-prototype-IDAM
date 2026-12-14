@@ -1,0 +1,79 @@
+.fts-org-home-panel {
+	box-sizing: border-box;
+	margin-bottom: 43px;
+	padding: 35px 14px 32px;
+	background-color: #1d70b8;
+	color: #ffffff;
+	text-align: left;
+}
+
+.fts-org-home-panel .govuk-body,
+.fts-org-home-panel .govuk-heading-l {
+	color: #ffffff;
+}
+
+.fts-org-home-panel > p:first-child {
+	margin-bottom: 5px;
+}
+
+.fts-org-home-panel .govuk-heading-l {
+	margin-bottom: 25px;
+	padding-top: 0;
+	text-transform: uppercase;
+}
+
+.fts-org-home-panel > p:last-child {
+	margin-bottom: 0;
+}
+
+.fts-card-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 28px;
+	margin: 0;
+	padding: 0 14px;
+}
+
+.fts-card {
+	box-sizing: border-box;
+	min-height: 215px;
+	padding: 20px 14px;
+	border: 1px solid #b1b4b6;
+	background-color: #f3f2f1;
+}
+
+.fts-card .govuk-heading-s {
+	margin-bottom: 21px;
+	font-size: 24px;
+	line-height: 1.2;
+}
+
+.fts-card .govuk-heading-s a {
+	text-decoration: none;
+}
+
+.fts-card .govuk-heading-s a:hover {
+	text-decoration: underline;
+}
+
+.fts-card .govuk-body {
+	margin-bottom: 0;
+	font-size: 19px;
+	line-height: 1.25;
+}
+
+@media (max-width: 40.0525em) {
+	.fts-org-home-panel {
+		margin-bottom: 30px;
+	}
+
+	.fts-card-grid {
+		grid-template-columns: 1fr;
+		gap: 15px;
+		padding: 0;
+	}
+
+	.fts-card {
+		min-height: 0;
+	}
+}

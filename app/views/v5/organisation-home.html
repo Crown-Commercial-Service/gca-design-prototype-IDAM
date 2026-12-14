@@ -1,26 +1,50 @@
 {% extends "v5/layouts/main.html" %}
-{% from "includes/service-list.njk" import serviceList %}
-{% set pageName = organisationDisplay.name ~ " home" %}
+
+{% set pageName = "Organisation home - " ~ organisationDisplay.name %}
+
+{% block stylesheets %}
+  {{ super() }}
+  <link href="/public/v5/stylesheets/organisation-home.css" rel="stylesheet" type="text/css" />
+{% endblock %}
 
 {% block content %}
 <nav class="organisation-home__navigation" aria-label="Organisation">
-  <a class="govuk-link govuk-link--no-visited-state" href="/v5/edit-organisation-details">Edit organisation details</a>
-  <a class="govuk-link govuk-!-margin-left-4" href="/v5/registration/sign-out">Sign out</a>
+	<a href="/v5/edit-organisation-details" class="govuk-link govuk-link--no-visited-state">Manage your organisation</a>
 </nav>
 
-<section class="organisation-home__banner" aria-labelledby="organisation-name">
-  <h1 class="govuk-heading-l govuk-!-margin-bottom-1" id="organisation-name">{{ organisationDisplay.name }}</h1>
-  {% set organisationRoles = { buyer: "Buyer", supplier: "Supplier", both: "Buyer and supplier" } %}
-
-  <p class="govuk-body-s govuk-!-margin-bottom-8"> <a class="govuk-link govuk-link--inverse" href="/v5/registration/select-your-organisation">Change organisation</a></p>
-
-  <p class="govuk-body">Information and tools supporting public procurement.</p>
-</section>
-
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h2 class="govuk-heading-l" id="your-services-heading">Services</h2>
-    {{ serviceList(services, data.organisationActivities) }}
-  </div>
+<div class="fts-org-home-panel">
+	<p class="govuk-body">Organisation home</p>
+	<h1 class="govuk-heading-l">{{ organisationDisplay.name }}</h1>
+	<p class="govuk-body">Information and tools supporting public procurement.</p>
 </div>
+
+<section class="govuk-!-margin-top-8" aria-labelledby="candidate-services-heading">
+	<h2 class="govuk-heading-l" id="candidate-services-heading">Services</h2>
+	<div class="fts-card-grid">
+		<article class="fts-card">
+			<h3 class="govuk-heading-s"><a href="/v5/find-a-grant" class="govuk-link">Find a grant</a></h3>
+			<p class="govuk-body">Search for government funding. You can also manage grant adverts and applications.</p>
+		</article>
+		<article class="fts-card">
+			<h3 class="govuk-heading-s"><a href="/v5/candidates/fleet-portal/launch" class="govuk-link">Fleet Portal</a></h3>
+			<p class="govuk-body">Find vehicle solutions for your organisation, including live lease and purchase quotes.</p>
+		</article>
+		<article class="fts-card">
+			<h3 class="govuk-heading-s"><a href="/v5/candidates/kahootz/launch" class="govuk-link">Kahootz</a></h3>
+			<p class="govuk-body">Collaborate securely with colleagues and external stakeholders in online workspaces.</p>
+		</article>
+		<article class="fts-card">
+			<h3 class="govuk-heading-s"><a href="/v5/candidates/digital-marketplace/launch" class="govuk-link">Digital Marketplace</a></h3>
+			<p class="govuk-body">Find and buy cloud services, digital outcomes, specialists and user research technology.</p>
+		</article>
+		<article class="fts-card">
+			<h3 class="govuk-heading-s"><a href="/v5/candidates/digital-foundation/launch" class="govuk-link">Digital Foundation</a></h3>
+			<p class="govuk-body">Access central digital services and frameworks for public sector organisations.</p>
+		</article>
+		<article class="fts-card">
+			<h3 class="govuk-heading-s"><a href="/v5/candidates/rmi/launch" class="govuk-link">Report Management Information (RMI)</a></h3>
+			<p class="govuk-body">Submit and manage commercial sales data and management information.</p>
+		</article>
+	</div>
+</section>
 {% endblock %}
