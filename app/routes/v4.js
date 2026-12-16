@@ -21,6 +21,14 @@ const matchingOrganisations = [
 	'test 2', 'Test_1', 'AGT LTD', 'NK Test', 'test JA'
 ]
 
+const registries = [
+	'Charity Commission (England and Wales)', 'Scottish Charity Register',
+	'Charity Commission for Northern Ireland', 'Mutuals Public Register',
+	'Guernsey Registry', 'Jersey Financial Services Commission Registry',
+	'Isle of Man Companies Registry', 'NHS Organisation Data Service',
+	'UK Register of Learning Providers (UKPRN number)'
+]
+
 const candidateServices = {
 	'fleet-portal': { name: 'Fleet Portal', path: '/v4/candidates/fleet-portal', view: 'v4/candidates/fleet-portal', signedInField: 'v4FleetPortalSignedIn' },
 	kahootz: { name: 'Kahootz', path: '/v4/candidates/kahootz', view: 'v4/candidates/kahootz', signedInField: 'v4KahootzSignedIn' },
@@ -113,6 +121,7 @@ module.exports = router => {
 			errorList: [],
 			countryItems: countries,
 			matchingOrganisations,
+			registries,
 			...additionalData
 		})
 	}
@@ -130,12 +139,20 @@ module.exports = router => {
 	// Entry points
 	router.get('/v4', (req, res) => renderPage(req, res, 'v4/index', 'home'))
 	router.get('/v4/search', (req, res) => res.redirect('/v4'))
+	router.get('/v4/candidate-email', (req, res) => {
+		const slug = req.query.service
+		if (typeof slug !== 'string' || !Object.hasOwn(candidateServices, slug)) {
+			return res.status(404).send('Candidate service not found')
+		}
+		renderPage(req, res, 'v4/candidate-email', 'candidate-email', { candidateService: candidateServices[slug] })
+	})
 
 	router.get('/v4/sign-out', (req, res) => {
 		const data = getData(req)
 		delete data.v4SignedIn
 		delete data.v4CandidateService
 		delete data.v4CandidateOrigin
+		delete req.session.v4RegistrationSuccess
 		for (const service of Object.values(candidateServices)) delete data[service.signedInField]
 		res.redirect('/v4')
 	})
@@ -312,7 +329,9 @@ module.exports = router => {
 		const data = getData(req)
 		if (!data.v4SignedIn) return res.redirect('/v4/registration/one-login/sign-up-start')
 		const candidateService = candidateServices[data.v4CandidateOrigin]
-		renderPage(req, res, 'v4/my-account', 'my-account', { candidateService })
+		const completedCandidateService = candidateServices[req.session.v4RegistrationSuccess]
+		delete req.session.v4RegistrationSuccess
+		renderPage(req, res, 'v4/my-account', 'my-account', { candidateService, completedCandidateService })
 	})
 
 	// My notices
@@ -397,14 +416,18 @@ module.exports = router => {
 	router.post('/v4/registration/registries', (req, res) => {
 		const data = getData(req)
 		const registry = (req.body || {}).v4Registry
-		const number = text((req.body || {}).v4RegistryNumber)
+		const numbers = (req.body || {}).v4RegistryNumber
+		const index = registries.indexOf(registry)
+		const number = text(Array.isArray(numbers) ? numbers[index] : numbers)
+		data.v4Registry = registry
+		data.v4RegistryNumber = registry === 'none' ? '' : number
 		if (!registry) {
 			return renderValidationErrors(req, res, 'v4/registration/registries', 'registries',
 				{ v4Registry: 'Select a registry, or select none apply' })
 		}
 		if (registry !== 'none' && !number) {
 			return renderValidationErrors(req, res, 'v4/registration/registries', 'registries',
-				{ v4RegistryNumber: 'Enter the registration number' }, { v4RegistryNumber: 'v4RegistryNumber-1' })
+				{ v4RegistryNumber: 'Enter the registration number' }, { v4RegistryNumber: `v4RegistryNumber-${index + 1}` })
 		}
 		data.v4IdentifierRoute = registry === 'none' ? 'ppon' : 'registry'
 		data.v4BackToName = '/v4/registration/registries'
@@ -631,8 +654,11 @@ module.exports = router => {
 			status: 'active'
 		})
 		resetJourney(data)
-		const candidateDestination = completeCandidateJourney(data)
-		if (candidateDestination) return res.redirect(candidateDestination)
+		const candidateSlug = data.v4CandidateService
+		if (completeCandidateJourney(data)) {
+			req.session.v4RegistrationSuccess = candidateSlug
+			delete data.v4CandidateOrigin
+		}
 		res.redirect('/v4/my-account')
 	})
 

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>The way you log in to {{ candidateService.name }} has changed</title>
+	<style>
+		body { margin: 0; color: #0b0c0c; font-family: Helvetica, Arial, sans-serif; }
+		.email-header { background: #1d70b8; color: #fff; }
+		.email-header__content, .email-brand, .email-content { box-sizing: border-box; max-width: 580px; margin: 0 auto; padding: 0 10px; }
+		.email-header__content { display: flex; align-items: center; min-height: 60px; }
+		.email-header .govuk-header__logotype { width: auto; height: 32px; }
+		.email-header .govuk-logo-dot { fill: #00ffe0; }
+		.email-brand { padding-top: 24px; }
+		.email-brand__identity { display: flex; align-items: center; min-height: 27px; padding-left: 7px; border-left: 2px solid #005abb; font-size: 18px; line-height: 23px; }
+		.email-brand__identity img { display: block; height: 27px; width: auto; margin-right: 5px; }
+		.email-content { padding-top: 30px; padding-bottom: 30px; font-size: 19px; line-height: 25px; }
+		.email-content h1 { margin: 0 0 15px; padding-top: 10px; font-size: 27px; line-height: 35px; }
+		.email-content p { margin: 0 0 20px; }
+		.email-content a { color: #1d70b8; overflow-wrap: anywhere; }
+	</style>
+</head>
+<body>
+	<header class="email-header">
+		<div class="email-header__content">{% include "v4/includes/govuk-logotype.html" %}</div>
+	</header>
+	<div class="email-brand">
+		<div class="email-brand__identity">
+			<img src="/public/v4/fts/images/govuk-crest.png" alt="">
+			<span>Cabinet Office</span>
+		</div>
+	</div>
+	<main class="email-content">
+		<h1>The way you log in to {{ candidateService.name }} has changed</h1>
+		<p>All GCA services now use Find a Tender accounts to log in. You will need to register your organisation with Find a Tender before accessing {{ candidateService.name }}.</p>
+		<p><a href="{{ candidateService.path }}">Go to {{ candidateService.name }}</a></p>
+	</main>
+</body>
+</html>

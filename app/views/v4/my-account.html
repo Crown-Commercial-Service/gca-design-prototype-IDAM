@@ -12,7 +12,16 @@
 
 <div class="govuk-grid-row">
 	<div class="govuk-grid-column-two-thirds">
-		{% if candidateService %}
+		{% if completedCandidateService %}
+{% set notificationContent %}
+	<p class="govuk-notification-banner__heading">Your account has been created successfully.</p>
+	<p class="govuk-body">You can now access <a class="govuk-notification-banner__link" href="{{ completedCandidateService.path }}">{{ completedCandidateService.name }}</a>.</p>
+{% endset %}
+{{ govukNotificationBanner({
+	type: "success",
+	html: notificationContent
+}) }}
+{% elif candidateService %}
 {% set notificationContent %}
 	<p class="govuk-notification-banner__heading">The way you log in to {{ candidateService.name }} has changed.</p>
 	<p class="govuk-body">All GCA services now use Find a Tender accounts to log in. You'll need to register your organisation with Find a Tender first before accessing {{ candidateService.name }}.</p>

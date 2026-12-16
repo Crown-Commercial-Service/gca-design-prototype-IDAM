@@ -21,17 +21,6 @@
 					<p class="govuk-error-message" id="v4Registry-error"><span class="govuk-visually-hidden">Error:</span> {{ errors.v4Registry.text }}</p>
 					{% endif %}
 					<div class="govuk-radios govuk-radios--conditional" data-module="govuk-radios">
-						{% set registries = [
-							"Charity Commission (England and Wales)",
-							"Scottish Charity Register",
-							"Charity Commission for Northern Ireland",
-							"Mutuals Public Register",
-							"Guernsey Registry",
-							"Jersey Financial Services Commission Registry",
-							"Isle of Man Companies Registry",
-							"NHS Organisation Data Service",
-							"UK Register of Learning Providers (UKPRN number)"
-						] %}
 						{% for registry in registries %}
 						<div class="govuk-radios__item">
 							<input class="govuk-radios__input" id="v4Registry{% if not loop.first %}-{{ loop.index }}{% endif %}" name="v4Registry" type="radio" value="{{ registry }}" data-aria-controls="conditional-registry-{{ loop.index }}" {% if data.v4Registry == registry %}checked{% endif %}>
