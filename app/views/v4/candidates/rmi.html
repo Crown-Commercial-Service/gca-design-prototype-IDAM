@@ -10,6 +10,7 @@
   <link rel="icon" type="image/x-icon" href="/public/rmi/assets/govuk-frontend/govuk/assets/images/favicon-f54816fc15997bd42cd90e4c50b896a1fc098c0c32957d4e5effbfa9f9b35e53.ico">
   <link rel="apple-touch-icon" type="image/png" href="/public/rmi/assets/govuk-frontend/govuk/assets/images/govuk-apple-touch-icon-a0a3cc359818efa7776228f878cfca8fa585731a7b495a06615787ed4e9f7ee7.png">
   <link rel="stylesheet" href="/public/rmi/application.css" media="all">
+  <link rel="stylesheet" href="/public/v4/candidate-sign-in-banner.css">
 </head>
 <body class="govuk-template__body app-body-class">
   <script type="text/javascript" src="https://api.useberry.com/integrations/liveUrl/scripts/useberryScript.js"></script>
@@ -34,6 +35,7 @@ Agency
   </header>
   <div class="govuk-width-container">
     <main class="govuk-main-wrapper" id="main-content" role="main">
+      {% include "v4/includes/candidate-sign-in-banner.html" %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
           <h1 class="govuk-heading-xl">Report management information to<br>Government Commercial Agency<br></h1>

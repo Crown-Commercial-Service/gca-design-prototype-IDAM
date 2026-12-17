@@ -1,0 +1,11 @@
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% set candidateSignInContent %}
+	<p class="govuk-notification-banner__heading">The way you sign in to GCA services and platforms has changed.</p>
+	<p>From now on, everyone will access our services through Find a Tender (Central Digital Platform).</p>
+	<p>Under the new process, you will use GOV.UK One Login to sign into Find a Tender. From there you will be able to access other GCA services.</p>
+{% endset %}
+{{ govukNotificationBanner({
+	classes: "v4-candidate-sign-in-banner",
+	titleId: "candidate-sign-in-banner-title",
+	html: candidateSignInContent
+}) }}

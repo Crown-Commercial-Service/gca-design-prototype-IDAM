@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0b0c0c">
 <link rel="icon" type="image/svg+xml" href="/public/images/favicon.svg">
 <link rel="stylesheet" href="/public/digital-foundation/{{ foundationStylesheet or "application.css" }}">
+<link rel="stylesheet" href="/public/v4/candidate-sign-in-banner.css">
 <script src="/public/digital-marketplace/service-navigation.bundle.js" defer></script>
 <script src="/public/digital-foundation/digital-foundation.js" defer></script>
 </head>
@@ -29,6 +30,7 @@
 </header>
 <div class="govuk-width-container">
 <main id="main-content" class="govuk-main-wrapper" role="main">
+{% include "v4/includes/candidate-sign-in-banner.html" %}
 {% block content %}{% endblock %}
 </main>
 </div>

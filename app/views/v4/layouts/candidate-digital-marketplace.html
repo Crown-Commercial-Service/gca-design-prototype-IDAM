@@ -8,6 +8,7 @@
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/svg+xml" href="/public/digital-marketplace/images/favicon.svg">
     <link rel="stylesheet" href="/public/digital-marketplace/stylesheets/application.css">
+    <link rel="stylesheet" href="/public/v4/candidate-sign-in-banner.css">
     <script src="/public/digital-marketplace/service-navigation.bundle.js" defer></script>
     <script src="/public/digital-marketplace/digital-marketplace.js" defer></script>
   </head>
@@ -94,6 +95,7 @@ data-module="govuk-service-navigation">
 </div>
         {% block breadcrumbs %}{% endblock %}
 <main class="govuk-main-wrapper" id="main-content">
+{% include "v4/includes/candidate-sign-in-banner.html" %}
 {% block content %}{% endblock %}
 </main>
       </div>

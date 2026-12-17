@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>The way you log in to {{ candidateService.name }} has changed</title>
+	<title>Simplifying how you access GCA digital services and platforms</title>
 	<style>
 		body { margin: 0; color: #0b0c0c; font-family: Helvetica, Arial, sans-serif; }
 		.email-header { background: #1d70b8; color: #fff; }
@@ -16,7 +16,11 @@
 		.email-brand__identity img { display: block; height: 27px; width: auto; margin-right: 5px; }
 		.email-content { padding-top: 30px; padding-bottom: 30px; font-size: 19px; line-height: 25px; }
 		.email-content h1 { margin: 0 0 15px; padding-top: 10px; font-size: 27px; line-height: 35px; }
+		.email-content h2 { margin: 0 0 15px; padding-top: 10px; font-size: 24px; line-height: 30px; }
+		.email-content h3 { margin: 0 0 15px; padding-top: 10px; font-size: 19px; line-height: 25px; }
 		.email-content p { margin: 0 0 20px; }
+		.email-content ul { margin: 0 0 20px; padding-left: 25px; }
+		.email-content li { margin-bottom: 5px; }
 		.email-content a { color: #1d70b8; overflow-wrap: anywhere; }
 	</style>
 </head>
@@ -31,9 +35,41 @@
 		</div>
 	</div>
 	<main class="email-content">
-		<h1>The way you log in to {{ candidateService.name }} has changed</h1>
-		<p>All GCA services now use Find a Tender accounts to log in. You will need to register your organisation with Find a Tender before accessing {{ candidateService.name }}.</p>
-		<p><a href="{{ candidateService.path }}">Go to {{ candidateService.name }}</a></p>
+		<h1>Simplifying how you access GCA digital services and platforms</h1>
+		<p>We have changed the sign-in process for some of our online platforms and services to provide a more secure and streamlined experience.</p>
+
+		<h2>What has changed?</h2>
+		<p>From now on, everyone will access in-scope GCA services through Find a Tender (Central Digital Platform).</p>
+		<p>Before, you signed in directly to our individual platforms. Under the new process, you will use GOV.UK One Login to sign in to Find a Tender. From there, you will be able to access our connected services in one central place.</p>
+
+		<h2>Which GCA services are affected?</h2>
+		<p>Currently, this update will change how you access:</p>
+		<ul>
+			<li><a href="/v4/candidates/fleet-portal">Fleet Portal</a></li>
+			<li><a href="/v4/candidates/kahootz">Kahootz</a></li>
+			<li><a href="/v4/candidates/digital-marketplace">Digital Marketplace</a></li>
+			<li><a href="/v4/candidates/digital-foundation">Digital Foundation</a></li>
+			<li><a href="/v4/candidates/rmi">Report Management Information (RMI)</a></li>
+		</ul>
+		<p>In the future, you will be able to use this same sign-in process to access all GCA services.</p>
+
+		<h2>What you need to do next</h2>
+		<p>Every user will need a GOV.UK One Login. If you do not have one you will be asked to create one the first time you sign in to one of our in-scope services.</p>
+
+		<h3>1. If you already have a Find a Tender account</h3>
+		<p><a href="/v4/registration/one-login/sign-up-start">Sign in to your account</a> using GOV.UK One Login to access GCA services.</p>
+
+		<h3>2. If you do not already have a Find a Tender account</h3>
+		<p>The steps you need to take next will depend on if your organisation is already registered on Find a Tender:</p>
+
+		<h3>If your organisation is not yet registered</h3>
+		<p>Your organisation must be registered on Find a Tender before anyone can use it to access GCA services. The person who registers the organisation through this new process will become the first administrator and will be in charge of managing future access requests.</p>
+
+		<h3>If your organisation is already registered</h3>
+		<p>Once you sign in with your GOV.UK One Login, you will be able to request access to join your organisation on Find a Tender. Once your administrator approves your request, you can access the services you need.</p>
+
+		<h2>Accessing GCA services going forward</h2>
+		<p>Once your organisation is registered and your GOV.UK One Login is active, signing in is simple. <a href="/v4/registration/one-login/sign-up-start">Sign in to Find a Tender</a> using your GOV.UK One Login and navigate to the service you need to use.</p>
 	</main>
 </body>
 </html>

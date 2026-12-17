@@ -139,13 +139,7 @@ module.exports = router => {
 	// Entry points
 	router.get('/v4', (req, res) => renderPage(req, res, 'v4/index', 'home'))
 	router.get('/v4/search', (req, res) => res.redirect('/v4'))
-	router.get('/v4/candidate-email', (req, res) => {
-		const slug = req.query.service
-		if (typeof slug !== 'string' || !Object.hasOwn(candidateServices, slug)) {
-			return res.status(404).send('Candidate service not found')
-		}
-		renderPage(req, res, 'v4/candidate-email', 'candidate-email', { candidateService: candidateServices[slug] })
-	})
+	router.get('/v4/candidate-email', (req, res) => renderPage(req, res, 'v4/candidate-email', 'candidate-email'))
 
 	router.get('/v4/sign-out', (req, res) => {
 		const data = getData(req)
